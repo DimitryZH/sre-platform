@@ -1,0 +1,7 @@
+{
+  "schemas/gitops-handoff-v1.schema.json": "a35c58ab7d11e014129b491506d94995074d59c406d3d5dac221b78ba2a682d3",
+  "src/container_platform/handoff.py": "9cf4b5914ec8b88e9a23eaefd3cc8b35e1f577a92acc0603addf988530259ab8",
+  "src/container_platform/profiles/trail-supply-sre-dev-v1.json": "644c5b20b4e91c2b4839e11566d9cd33153193065ba4ca193b1d414abb9e481b",
+  "src/container_platform/release_approval.py": "7c27d36d703993e55fb0e29c7abd37188f12939574a50ab625a357ec298f42bc",
+  "src/container_platform/sre_verify.py": "18f37050f49f4aabdcd5dfa77e3aa29b8718e71292444a1c03f88bbe6d8fc1e0"
+}

@@ -1,0 +1,43 @@
+name: ''
+replicaCount: 1
+deployment:
+  enabled: true
+rollouts:
+  enabled: false
+image:
+  repository: ''
+  digest: ''
+  tag: ''
+  pullPolicy: IfNotPresent
+service:
+  enabled: true
+  port: 80
+  targetPort: 8080
+nodeSelector:
+  kubernetes.io/os: linux
+  kubernetes.io/arch: amd64
+podSecurityContext: {}
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+    - ALL
+terminationGracePeriodSeconds: 30
+command: []
+args: []
+resources: {}
+volumes: []
+volumeMounts: []
+probes:
+  readiness:
+    tcpSocket:
+      port: http
+    initialDelaySeconds: 5
+    periodSeconds: 10
+  liveness:
+    tcpSocket:
+      port: http
+    initialDelaySeconds: 15
+    periodSeconds: 20
+configmap:
+  data: {}

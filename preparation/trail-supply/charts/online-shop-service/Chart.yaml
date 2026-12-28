@@ -1,0 +1,6 @@
+apiVersion: v2
+appVersion: 1.0.0
+description: Reusable service chart for the isolated Trail Supply candidate
+name: online-shop-service
+type: application
+version: 0.1.0

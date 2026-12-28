@@ -1,0 +1,31 @@
+rollouts:
+  enabled: false
+break:
+  enabled: false
+adservice:
+  name: adservice
+cart:
+  name: cart
+checkout:
+  name: checkout
+currencyservice:
+  name: currencyservice
+emailservice:
+  name: emailservice
+frontend:
+  name: frontend
+  ingress:
+    enabled: false
+    host: ''
+loadgenerator:
+  name: loadgenerator
+payment:
+  name: payment
+productcatalogservice:
+  name: productcatalogservice
+recommendationservice:
+  name: recommendationservice
+redis:
+  name: redis
+shippingservice:
+  name: shippingservice

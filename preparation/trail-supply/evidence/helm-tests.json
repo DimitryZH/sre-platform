@@ -1,0 +1,53 @@
+{
+  "baselineRendering": {
+    "applicationManifestsSha256": "3981c5f76088f735ee62d57614a6900b77aab5dd1d250a8d1a263b7d56d3d424",
+    "chartFiles": {
+      "Chart.lock": "cbf3375aa570010e651bb32db15467b9060175312b239e598013dae4d3157007",
+      "Chart.yaml": "3970648c888c5dae0a43e2c2988db1115621dc07d4858527028e5e0e0dc6a7fa",
+      "charts/online-shop-service-0.1.0.tgz": "b7dbbb6272f98dda643ac0fdef9598590022866217cb840ec2e80a8c38b65cf4",
+      "templates/frontend-canary-service.yaml": "bc9a42ed2b337a1025ef2f1480c779144d31afc90085a0f7c422499ba68afb9a",
+      "templates/frontend-ingress.yaml": "65dd96c1a4bfcdbb482177a50d0526df62337ad11cd649c5ef3ff58ab4eb5a65",
+      "templates/frontend-rollout.yaml": "0c3a56bd02a841a38f665b62e17f252ce244f4f6e6b33c29c5535ea9df7dbf17",
+      "templates/validate.yaml": "e1ea87ae2c0a7077aa4acd1a47850090a00dcde31759775256d8634db37e56cc",
+      "values.schema.json": "2780855ccc5966b7c63fe77e5074277377ea30a62ee3053e637ed159a081ce55",
+      "values.yaml": "a0275ae83b994539f82616c35b3a04d866f39c888a954f0557f698f78318981f"
+    },
+    "effectiveValuesSha256": "08544cc0e2638f152db7919418211395152530706cff5b959dc43b86bd308119",
+    "generatedValuesSha256": "19d759232e4c0f63b188798d8a0fe81f11b08f3d3a9fd0a671f8964e88cc1d44",
+    "helmVersion": "v3.17.3",
+    "inspection": {
+      "applicationChartUnmodified": true,
+      "streamSha256": "7dcd163f52fff52d3e333e1ad0c3701a9b314c0b7e5287613078a1347c317740",
+      "templateSha256": "dce38efd13219477f14f9ef632d3acd018c82d2241bcd40ed17eae67942def9c",
+      "transformation": "add templates/container-handoff-values.yaml in separate scratch chart only"
+    },
+    "orderedValuesSha256": [
+      "c3de5d065536b97bbc95d569de756a82ec4a4a81210bdabaf07514860cac5192",
+      "8da30a8deefe6d70b128840ce3aceb603a60535183f53b8284dee206335e7c7c"
+    ],
+    "vendoredMembers": {
+      "charts/online-shop-service-0.1.0.tgz/online-shop-service/Chart.yaml": "55a09f2a96ce38ba20af2579071f7f6b1fb97fec5ee14cde62a04f53b06c711b",
+      "charts/online-shop-service-0.1.0.tgz/online-shop-service/templates/_helpers.tpl": "b918d134379ecbf33fa2ac69d9e7489880d22adafe16e1482f2c2d0958bb3f4c",
+      "charts/online-shop-service-0.1.0.tgz/online-shop-service/templates/configmap.yaml": "207e0fa54dc8775a2d6e37f324358838f359ddc2cb2cc03ac55d30def46161ab",
+      "charts/online-shop-service-0.1.0.tgz/online-shop-service/templates/deployment.yaml": "df3c6dbeca196cf641ef623211184d57193aaaf4431dfec0c9c3a6f226985303",
+      "charts/online-shop-service-0.1.0.tgz/online-shop-service/templates/service.yaml": "a59cea94fdf6bc6e99c496ea176a22a2ddced2ef2f2d788e32b579a3ef615a1f",
+      "charts/online-shop-service-0.1.0.tgz/online-shop-service/values.schema.json": "8a58a3961611687a71d29d8f33675a65dc07dd0b44404bba2eec48d63a758b18",
+      "charts/online-shop-service-0.1.0.tgz/online-shop-service/values.yaml": "0299a683a313a14a6e16276a2a3efb1f5486f67e797622356e29d92cff5c1547"
+    }
+  },
+  "errors": 0,
+  "failures": 0,
+  "renderer": {
+    "apiVersions": [
+      "argoproj.io/v1alpha1",
+      "argoproj.io/v1alpha1/Rollout",
+      "monitoring.coreos.com/v1"
+    ],
+    "helmVersion": "v3.17.3",
+    "kubeVersion": "1.31.0"
+  },
+  "result": "pass",
+  "scope": "Real isolated candidate and scratch-copy negative Helm rendering; no runtime acceptance",
+  "skips": 0,
+  "tests": 23
+}

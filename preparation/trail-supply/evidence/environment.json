@@ -1,0 +1,27 @@
+{
+  "canonicalValidationExit": 0,
+  "generateExit": 1,
+  "git": "git version 2.42.0.windows.2",
+  "helm": "v3.17.3+ge4da497",
+  "helmSkips": 0,
+  "helmTestsExit": 0,
+  "initialBranch": "codex/issue-26-evidence-gateway-b3-runtime-assembly",
+  "initialHead": "0a1c420011378a1e90cda9be3931012f2ac04abf",
+  "installedVerifierBytesMatchedPinnedSource": true,
+  "originMainAfterFetch": "d21d2c2bc9ae01504f6973a01168bb747cb0e5f9",
+  "packages": {
+    "PyYAML": "6.0.5",
+    "attrs": "26.1.0",
+    "container-platform": "0.1.0",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.12.2"
+  },
+  "python": "Python 3.13.3",
+  "resumedHead": "d21d2c2bc9ae01504f6973a01168bb747cb0e5f9",
+  "scope": "Offline; no current authority, availability, runtime or deployment acceptance",
+  "verifiedCandidateRevision": "e0794664ae53bdfa32bdc716fe06fea3b071bcec",
+  "verifierRevision": "44420428f554215205de926cbb9477e5b4ee1d94",
+  "verifyExit": 1
+}

@@ -1,0 +1,13 @@
+rollouts:
+  enabled: true
+break:
+  enabled: false
+frontend:
+  rollouts:
+    enabled: true
+  ingress:
+    enabled: false
+    host: ''
+loadgenerator:
+  deployment:
+    enabled: false

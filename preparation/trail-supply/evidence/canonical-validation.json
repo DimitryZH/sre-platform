@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "diagnostics": [],
+      "id": "candidate.parse",
+      "status": "pass"
+    },
+    {
+      "diagnostics": [],
+      "id": "candidate.schema",
+      "status": "pass"
+    },
+    {
+      "diagnostics": [],
+      "id": "candidate.purpose",
+      "status": "pass"
+    },
+    {
+      "diagnostics": [],
+      "id": "inventory.resolve",
+      "status": "pass"
+    },
+    {
+      "diagnostics": [],
+      "id": "inventory.parse",
+      "status": "pass"
+    },
+    {
+      "diagnostics": [],
+      "id": "inventory.policy",
+      "status": "pass"
+    },
+    {
+      "diagnostics": [],
+      "id": "candidate.inventory",
+      "status": "pass"
+    },
+    {
+      "diagnostics": [],
+      "id": "candidate.traceability",
+      "status": "pass"
+    }
+  ],
+  "dependencyAuthorization": {
+    "asObservedAtUtc": "2026-12-27T14:08:30.572Z",
+    "currentAuthorization": "not checked offline",
+    "currentAvailability": "not established offline",
+    "effectiveEquality": "historically confirmed",
+    "effectivePublication": "historically confirmed",
+    "originalPublicationStatus": "pending",
+    "scope": "historical publication/equality only"
+  },
+  "diagnostics": [],
+  "exitCode": 0,
+  "outputSchemaVersion": 1,
+  "result": "offline_rules_passed",
+  "scope": "Offline rules only. Registry availability, verified provenance, integration compatibility, inventory approval, release approval and deployment authorization are not evaluated."
+}

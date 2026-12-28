@@ -1,0 +1,22 @@
+{{- if and .Values.deployment.enabled (not .Values.rollouts.enabled) }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ required "name is required" .Values.name }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+{{- if eq .Values.name "redis" }}
+  strategy:
+    type: Recreate
+{{- end }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Values.name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ .Values.name }}
+        app.kubernetes.io/part-of: online-shop
+    spec:
+{{ include "trail.podSpec" . | indent 6 }}
+{{- end }}

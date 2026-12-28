@@ -1,0 +1,9 @@
+{{- if ne .Values.rollouts.enabled .Values.frontend.rollouts.enabled -}}
+{{- fail "umbrella and frontend Rollout switches must agree" -}}
+{{- end -}}
+{{- if not .Values.frontend.deployment.enabled -}}
+{{- fail "frontend must select one active workload" -}}
+{{- end -}}
+{{- if .Values.break.enabled -}}
+{{- fail "fault fixtures are unsupported in the preparation candidate" -}}
+{{- end -}}

@@ -1,0 +1,428 @@
+{
+  "canonicalManifestMatched": true,
+  "inputs": [
+    {
+      "path": "releases/trail-supply-redis-reconciled-v2.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+      "sha256": "9d3c5c49433137a755bfb5c659fa36df58a1f060fb8926cd7215a6674b299e05"
+    },
+    {
+      "path": "inventories/trail-supply-v1.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "b8cb91f41f8d1a8805a6826b90cb4bc11b07da0ac55f6b49eb290c4b392e0e8f"
+    },
+    {
+      "path": "docs/evidence/issue-19/aml/build.contract.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "f73de875dc32dfa4ac2b85068877192290fc9f21cd940f6f0693f3c3127f3bc6"
+    },
+    {
+      "path": "docs/evidence/issue-19/aml/redis.runtime.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "12324ccfae81d46eaead0f17f7fa2453e9b293fd647382252b60bcd2a0e41682"
+    },
+    {
+      "path": "docs/evidence/issue-19/aml/redis.source-v2.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "050c315a444a936eacc31da9b5409810f3be8bfd1a986fcd0faae16d0653c37a"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/0875b99a20b227ca3110c8e70e06784fd6a772a7501efcc418430d08cf2432b5/plan.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "45e97e49474eb7c442076459bc1cba195bd76157a6c5c37237cc80e82eba4c67"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/0875b99a20b227ca3110c8e70e06784fd6a772a7501efcc418430d08cf2432b5/publication-index.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "0875b99a20b227ca3110c8e70e06784fd6a772a7501efcc418430d08cf2432b5"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/0875b99a20b227ca3110c8e70e06784fd6a772a7501efcc418430d08cf2432b5/shippingservice.result.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "e3864d9a9389626bc440b7ab8a505478bd1b3973025364291bc75159a4e34d6c"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/267749dc836e78aed5b09256bbb50887823093a66d76ccf1acdb3babfdd97844/plan.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "db3749044d956a96c105aade38bee352637ccdbaf780e999060791504ca678d8"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/267749dc836e78aed5b09256bbb50887823093a66d76ccf1acdb3babfdd97844/publication-index.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "267749dc836e78aed5b09256bbb50887823093a66d76ccf1acdb3babfdd97844"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/267749dc836e78aed5b09256bbb50887823093a66d76ccf1acdb3babfdd97844/recommendationservice.result.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "272723a528721389db5ade639eca7f96255b34935f74b6d59f1e213f89a3ef4f"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/39db135aaab63732cc6f521c1a721f4b706dd442be714aa7847e8cc7623603db/adservice.result.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "74afed68673a0f5807f2b70cbaa9f63210195429dd84f0502e59bdc3a86e088c"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/39db135aaab63732cc6f521c1a721f4b706dd442be714aa7847e8cc7623603db/plan.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "d3f5fe9721a23446167ab9bbf954f2a3a6fcc3ec3fb1a52e9c695b65df58e9fe"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/39db135aaab63732cc6f521c1a721f4b706dd442be714aa7847e8cc7623603db/publication-index.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "39db135aaab63732cc6f521c1a721f4b706dd442be714aa7847e8cc7623603db"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/4997e6d0016922569b176369262edb4b536355e248883d538d61293cd4aed718/paymentservice.result.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "b864f847d052266e80bf1b05af08206987535f92deac8eb1f62057943d44edfe"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/4997e6d0016922569b176369262edb4b536355e248883d538d61293cd4aed718/plan.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "fe86697f5e1d85e68869c08e26adeaae857ff91723134ffea233fff48c4f0ae8"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/4997e6d0016922569b176369262edb4b536355e248883d538d61293cd4aed718/publication-index.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "4997e6d0016922569b176369262edb4b536355e248883d538d61293cd4aed718"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/602bc03d65e951606c8b056f1ff015fd160d1ff418c99748e6cae5616e1aefe9/checkoutservice.result.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "a7f2d02bb63214f10f9bb0c6bfb4a337d2d68aba857f7b8dc66d56e04e99aa9b"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/602bc03d65e951606c8b056f1ff015fd160d1ff418c99748e6cae5616e1aefe9/plan.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "7cf52d54956b2905dfbbefcdc01497080c77f5068a6b277dac4334cb96c7d49a"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/602bc03d65e951606c8b056f1ff015fd160d1ff418c99748e6cae5616e1aefe9/publication-index.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "602bc03d65e951606c8b056f1ff015fd160d1ff418c99748e6cae5616e1aefe9"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/71aeaf03cd3fd3d04c41f85697831e15e1834bb67a2bb2338033723d159544fe/frontend.result.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "599f24ef60ecf835677684098fdcf467bcce58cd7eb47653302c6257de1b95ea"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/71aeaf03cd3fd3d04c41f85697831e15e1834bb67a2bb2338033723d159544fe/plan.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "165644838ed03c04c4d1fe743a2413d1f7e4db49bd986c0e2103a7c190b0b5b9"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/71aeaf03cd3fd3d04c41f85697831e15e1834bb67a2bb2338033723d159544fe/publication-index.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "71aeaf03cd3fd3d04c41f85697831e15e1834bb67a2bb2338033723d159544fe"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/7aa7ae2a26ca01a500227bdae98c4bd39463f4c8ec476b8f0d85b9b3242d1f70/plan.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "0e18422960001b87edf78565c8ade067ef0eeb20eec66c3507cbb16a3b4d495f"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/7aa7ae2a26ca01a500227bdae98c4bd39463f4c8ec476b8f0d85b9b3242d1f70/productcatalogservice.result.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "317aef38ea0e7dc163a7c2a61c63bc2821b71a10e2da61939e0a6f49ce33be3a"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/7aa7ae2a26ca01a500227bdae98c4bd39463f4c8ec476b8f0d85b9b3242d1f70/publication-index.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "7aa7ae2a26ca01a500227bdae98c4bd39463f4c8ec476b8f0d85b9b3242d1f70"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/8036643355409f753442050fdf30abb944420f935ee5bda6570a8cf6046420e2/cartservice.result.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "fb1b5c63b957d80a56565b1eabfd79df3e4b834b4f4b04ae1962fa9c69573fc7"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/8036643355409f753442050fdf30abb944420f935ee5bda6570a8cf6046420e2/plan.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "bb6cdf89b81b17d2672e3bfee00aaf3dd43e7de3d9b104c9f5bdb90a131f7bc0"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/8036643355409f753442050fdf30abb944420f935ee5bda6570a8cf6046420e2/publication-index.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "8036643355409f753442050fdf30abb944420f935ee5bda6570a8cf6046420e2"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/afe998191e8d26d089c576cb4f4b33622d67e2662e940f704291ec1ed4d749fd/emailservice.result.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "be4d206617c041cf85e60a58a14b7a5aaa628073f6d1bbd5f41755badc66ed58"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/afe998191e8d26d089c576cb4f4b33622d67e2662e940f704291ec1ed4d749fd/plan.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "95fad2aa56d969d7f202de8bb3d79f643a85787219c08462ad5f93eb1f379338"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/afe998191e8d26d089c576cb4f4b33622d67e2662e940f704291ec1ed4d749fd/publication-index.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "afe998191e8d26d089c576cb4f4b33622d67e2662e940f704291ec1ed4d749fd"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/d58bcbd1b7a5f0efc78c582e8d01def2b53141d87d572fe8ec3165c288010da0/loadgenerator.result.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "f078ca8e6a68754daea28e8165b81587b185e0fe0d53a58f4e87af2a709609fe"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/d58bcbd1b7a5f0efc78c582e8d01def2b53141d87d572fe8ec3165c288010da0/plan.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "b8148e949975ede4405a7cb07bee59086b9a0bf807212994326396753c69b8a3"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/d58bcbd1b7a5f0efc78c582e8d01def2b53141d87d572fe8ec3165c288010da0/publication-index.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "d58bcbd1b7a5f0efc78c582e8d01def2b53141d87d572fe8ec3165c288010da0"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/dd52e8c26656ccec6c475112110e5fd8b2ad76e2c735d67b11b7c3e7a8303282/currencyservice.result.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "51825764273578a3ffb82404ca112e7f06811363944ea23812f4456dfbf7c755"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/dd52e8c26656ccec6c475112110e5fd8b2ad76e2c735d67b11b7c3e7a8303282/plan.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "563d105e215fe4882f60b8205f4724b8c0a5982e2146fda795011d85715ac5c2"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/bundles/dd52e8c26656ccec6c475112110e5fd8b2ad76e2c735d67b11b7c3e7a8303282/publication-index.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "dd52e8c26656ccec6c475112110e5fd8b2ad76e2c735d67b11b7c3e7a8303282"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/full-plan.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "ab58fe8b61a73959f70a11de18d855df5ccb9e9970943aa116900893982335c8"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/publication-index.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "6287fe20a426d25ac04c7b4fe87131a667e748ee45c29887f8b5e2b12336f45d"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/source-release.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "7991ee1c220e79958ebbbb68c2e830c1825447403447d405a5a0aa7325166db0"
+    },
+    {
+      "path": "docs/evidence/issue-19/reconciliation/reconciliation.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "1075b7612fb7110524d4973cea882c66dc801086211789b1774574fea2624756"
+    },
+    {
+      "path": "docs/evidence/issue-19/aml/redis.runtime.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "12324ccfae81d46eaead0f17f7fa2453e9b293fd647382252b60bcd2a0e41682"
+    },
+    {
+      "path": "docs/evidence/issue-19/aml/redis.source-v2.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "050c315a444a936eacc31da9b5409810f3be8bfd1a986fcd0faae16d0653c37a"
+    },
+    {
+      "path": "docs/evidence/issue-19/consumer/capture-source.py.txt",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "b9d992be1631621ac89c217432835b415852a74eee69ac9312a51baffb0c2df0"
+    },
+    {
+      "path": "docs/evidence/issue-19/consumer/redis-verification.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "ccc05caa55242ec2f940e88d61b50c95c2ee6ff93a3514c34b54c000fa279de4"
+    },
+    {
+      "path": "docs/evidence/issue-19/reconciliation/aml/REDIS-PUBLICATION-CONFIRMATION.md",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "de930da0378c69a1b3967e24e8576aebc9e03a3095316b3a6aa7903de7f0c2c8"
+    },
+    {
+      "path": "docs/evidence/issue-19/reconciliation/aml/redis.publication-confirmation-v1.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "80aba81c54908ddea2c4168f7f844da6fcc4385c91781af006d7f24addb03378"
+    },
+    {
+      "path": "docs/evidence/issue-19/reconciliation/owner-decision.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "7a3e8c35c56f3ed84c77278e36f332d353270d4430a7a7f8f81f9a8b6aeef4aa"
+    },
+    {
+      "path": "docs/redis-reconciliation-proposal.md",
+      "repository": "DimitryZH/container-platform",
+      "revision": "5f48e5ae8a599c55b64d066e0da243e77ec5cb6e",
+      "sha256": "ad29b9aa74bff20c6bfdaf246fd39f84651b7d1076494b9491bd9c561558238b"
+    },
+    {
+      "path": "docs/evidence/issue-19/producer/publication-index.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+      "sha256": "6287fe20a426d25ac04c7b4fe87131a667e748ee45c29887f8b5e2b12336f45d"
+    },
+    {
+      "path": "docs/evidence/issue-19/reconciliation/reconciliation.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+      "sha256": "1075b7612fb7110524d4973cea882c66dc801086211789b1774574fea2624756"
+    },
+    {
+      "path": "docs/evidence/issue-19/runtime/20261227T162335Z/evidence-hashes.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+      "sha256": "617970b50bd93b61c35dd11bd1e904d10be59ba9c5708057d5e77b3eb1156522"
+    },
+    {
+      "path": "docs/trail-supply-cleanup-rerun.md",
+      "repository": "DimitryZH/container-platform",
+      "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+      "sha256": "28f460be6758dcce2c1d1fa263e12589f970a327ac302bf064284220c6e4ea01"
+    },
+    {
+      "path": "docs/evidence/issue-19/runtime/20261227T162335Z/binding.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+      "sha256": "cac35c04fbce0ef2b6804ca2486dc5468c13e3f58c7431feec001908562f8830"
+    },
+    {
+      "path": "docs/evidence/issue-19/runtime/20261227T162335Z/cleanup-verification.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+      "sha256": "a7b165893ff4d9475eec342aa509e8725707f2b296288bdd92c09f67d5e8441c"
+    },
+    {
+      "path": "docs/evidence/issue-19/runtime/20261227T162335Z/execution-events.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+      "sha256": "1f78f8ad54ca6f74312fe32d4de3d2d7968030bd71f60460a900abd42a4836c2"
+    },
+    {
+      "path": "docs/evidence/issue-19/runtime/20261227T162335Z/runtime-report.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+      "sha256": "12c61464d6ba4afc52d75b30e1114a2cae7219a5747e081ff7da60e8cfe6a74a"
+    },
+    {
+      "path": "docs/evidence/issue-19/runtime/20261227T162335Z/summary.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "03a19a5eb92dd1ea9fc4ba28007ed1c0154bbb24",
+      "sha256": "28b7ca78cc89c1f71cd4d6bfde3a6e5b117b10f9d4de19e0ed8eae74f6284bf0"
+    },
+    {
+      "path": "workloads/trail-supply/docs/RUNTIME.md",
+      "repository": "DimitryZH/application-modernization-lab",
+      "revision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "sha256": "6b477150ae2d4113f5aa9981a82fa8c8f7ce1fa07896720fcf0cdab277fa8a48"
+    },
+    {
+      "path": "workloads/trail-supply/src/frontend/main.go",
+      "repository": "DimitryZH/application-modernization-lab",
+      "revision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "sha256": "e816286f96c059ac25f30bd8131e800c762b2270f51cbdd7ffe1d823aced87d9"
+    },
+    {
+      "path": "workloads/trail-supply/src/frontend/handlers.go",
+      "repository": "DimitryZH/application-modernization-lab",
+      "revision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "sha256": "63e9c23a341f5e66d50dc5490841b03203977c997371d0bf48940f2fbbe0c9c3"
+    },
+    {
+      "path": "workloads/trail-supply/src/cartservice/src/Program.cs",
+      "repository": "DimitryZH/application-modernization-lab",
+      "revision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "sha256": "07339bf25a2fbfe7cd85e612aada87d6f67a0ec5bb51046df1364bf2b8dc921f"
+    },
+    {
+      "path": "workloads/trail-supply/src/cartservice/src/Dockerfile",
+      "repository": "DimitryZH/application-modernization-lab",
+      "revision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "sha256": "7ef62fec5bce43ad1400f93845ce46f0aaa332accc3c8fb42c163b3201841331"
+    },
+    {
+      "path": "workloads/trail-supply/kubernetes/online-shop.yaml",
+      "repository": "DimitryZH/application-modernization-lab",
+      "revision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "sha256": "2f02fc2f04463274453e7cb20ae27d49506b7971ea00750e0099e99566d418ed"
+    },
+    {
+      "path": "workloads/trail-supply/redis.runtime.json",
+      "repository": "DimitryZH/application-modernization-lab",
+      "revision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "sha256": "12324ccfae81d46eaead0f17f7fa2453e9b293fd647382252b60bcd2a0e41682"
+    },
+    {
+      "path": "workloads/trail-supply/redis.source-v2.json",
+      "repository": "DimitryZH/application-modernization-lab",
+      "revision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29",
+      "sha256": "050c315a444a936eacc31da9b5409810f3be8bfd1a986fcd0faae16d0653c37a"
+    },
+    {
+      "path": "src/container_platform/profiles/trail-supply-sre-dev-v1.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "44420428f554215205de926cbb9477e5b4ee1d94",
+      "sha256": "644c5b20b4e91c2b4839e11566d9cd33153193065ba4ca193b1d414abb9e481b"
+    },
+    {
+      "path": "schemas/gitops-handoff-v1.schema.json",
+      "repository": "DimitryZH/container-platform",
+      "revision": "44420428f554215205de926cbb9477e5b4ee1d94",
+      "sha256": "a35c58ab7d11e014129b491506d94995074d59c406d3d5dac221b78ba2a682d3"
+    },
+    {
+      "path": "docs/gitops-handoff.md",
+      "repository": "DimitryZH/container-platform",
+      "revision": "44420428f554215205de926cbb9477e5b4ee1d94",
+      "sha256": "f0ffbaa50f4f1e3cf4d814e316784ed9c21808a64af5baa727e083ddf1b56348"
+    }
+  ],
+  "reconciliationInputHashesMatched": true,
+  "runtimeEvidenceHashSetMatched": true,
+  "sourceTagPeeledRevision": "e6a3be1aedebbca3573e7811bda8ceeb7f986c29"
+}

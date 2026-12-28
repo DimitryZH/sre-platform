@@ -1,0 +1,924 @@
+{
+  "applicationSets": [],
+  "applications": [
+    {
+      "destination": {
+        "namespace": "argo-rollouts",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/argo-rollouts.yaml",
+      "name": "argo-rollouts",
+      "sources": [
+        {
+          "chart": "argo-rollouts",
+          "repoURL": "https://argoproj.github.io/argo-helm",
+          "targetRevision": "2.32.0"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/backend-services.yaml",
+      "name": "adservice",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "adservice",
+            "values": "image:\n  repository: docker.io/dmitryzhuravlev/online-shop-adservice\n  tag: \"v0.10.4\"\nservice:\n  port: 9555\ndeployment:\n  env:\n    PORT: \"9555\"\n    PRODUCT_CATALOG_SERVICE_ADDR: \"productcatalogservice:3550\"\nrollouts:\n  enabled: false\n  analysis:\n    prometheusAddress: http://prometheus-operated.monitoring:9090\n"
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/backend-services.yaml",
+      "name": "cartservice",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "cartservice",
+            "values": "image:\n  repository: docker.io/dmitryzhuravlev/online-shop-cartservice\n  tag: \"v0.10.4\"\nservice:\n  port: 7070\ndeployment:\n  env:\n    PORT: \"7070\"\n    REDIS_ADDR: \"redis-cart:6379\"\nrollouts:\n  enabled: false\n  analysis:\n    prometheusAddress: http://prometheus-operated.monitoring:9090\n"
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/backend-services.yaml",
+      "name": "checkoutservice",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "checkoutservice",
+            "values": "image:\n  repository: docker.io/dmitryzhuravlev/online-shop-checkoutservice\n  tag: \"v0.10.4\"\nservice:\n  port: 5050\ndeployment:\n  env:\n    PORT: \"5050\"\n    PRODUCT_CATALOG_SERVICE_ADDR: \"productcatalogservice:3550\"\n    SHIPPING_SERVICE_ADDR: \"shippingservice:50051\"\n    PAYMENT_SERVICE_ADDR: \"paymentservice:50051\"\n    EMAIL_SERVICE_ADDR: \"emailservice:5000\"\n    CURRENCY_SERVICE_ADDR: \"currencyservice:7000\"\n    CART_SERVICE_ADDR: \"cartservice:7070\"\nrollouts:\n  enabled: false\n  analysis:\n    prometheusAddress: http://prometheus-operated.monitoring:9090\n"
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/backend-services.yaml",
+      "name": "currencyservice",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "currencyservice",
+            "values": "image:\n  repository: docker.io/dmitryzhuravlev/online-shop-currencyservice\n  tag: \"v0.10.4\"\nservice:\n  port: 7000\ndeployment:\n  env:\n    PORT: \"7000\"\nrollouts:\n  enabled: false\n  analysis:\n    prometheusAddress: http://prometheus-operated.monitoring:9090\n"
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/backend-services.yaml",
+      "name": "emailservice",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "emailservice",
+            "values": "image:\n  repository: docker.io/dmitryzhuravlev/online-shop-emailservice\n  tag: \"v0.10.4\"\nservice:\n  port: 5000\ndeployment:\n  env:\n    PORT: \"5000\"\nrollouts:\n  enabled: false\n  analysis:\n    prometheusAddress: http://prometheus-operated.monitoring:9090\n"
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/backend-services.yaml",
+      "name": "paymentservice",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "paymentservice",
+            "values": "image:\n  repository: docker.io/dmitryzhuravlev/online-shop-paymentservice\n  tag: \"v0.10.4\"\nservice:\n  port: 50051\ndeployment:\n  env:\n    PORT: \"50051\"\nrollouts:\n  enabled: false\n  analysis:\n    prometheusAddress: http://prometheus-operated.monitoring:9090\n"
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/backend-services.yaml",
+      "name": "productcatalogservice",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "productcatalogservice",
+            "values": "image:\n  repository: docker.io/dmitryzhuravlev/online-shop-productcatalogservice\n  tag: \"v0.10.4\"\nservice:\n  port: 3550\ndeployment:\n  env:\n    PORT: \"3550\"\nrollouts:\n  enabled: false\n  analysis:\n    prometheusAddress: http://prometheus-operated.monitoring:9090\n"
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/backend-services.yaml",
+      "name": "recommendationservice",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "recommendationservice",
+            "values": "image:\n  repository: docker.io/dmitryzhuravlev/online-shop-recommendationservice\n  tag: \"v0.10.4\"\nservice:\n  port: 8080\ndeployment:\n  env:\n    PORT: \"8080\"\n    PRODUCT_CATALOG_SERVICE_ADDR: \"productcatalogservice:3550\"\nrollouts:\n  enabled: false\n  analysis:\n    prometheusAddress: http://prometheus-operated.monitoring:9090\n"
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/backend-services.yaml",
+      "name": "shippingservice",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "shippingservice",
+            "values": "image:\n  repository: docker.io/dmitryzhuravlev/online-shop-shippingservice\n  tag: \"v0.10.4\"\nservice:\n  port: 50051\ndeployment:\n  env:\n    PORT: \"50051\"\nrollouts:\n  enabled: false\n  analysis:\n    prometheusAddress: http://prometheus-operated.monitoring:9090\n"
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/backend-services.yaml",
+      "name": "loadgenerator",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "loadgenerator",
+            "values": "image:\n  repository: docker.io/dmitryzhuravlev/online-shop-loadgenerator\n  tag: \"v0.10.4\"\nservice:\n  port: 8080\ndeployment:\n  env:\n    FRONTEND_ADDR: \"online-shop:8080\"\n    USERS: \"10\"\nrollouts:\n  enabled: false\n  analysis:\n    prometheusAddress: http://prometheus-operated.monitoring:9090\n"
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/backend-services.yaml",
+      "name": "redis-cart",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "redis-cart",
+            "values": "image:\n  repository: docker.io/dmitryzhuravlev/online-shop-redis-cart\n  tag: \"7-alpine\"\nservice:\n  port: 6379\nrollouts:\n  enabled: false\n  analysis:\n    prometheusAddress: http://prometheus-operated.monitoring:9090\n"
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "argocd",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/envs-dev.yaml",
+      "name": "bootstrap-dev",
+      "sources": [
+        {
+          "path": "environments/dev/argocd/apps",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        }
+      }
+    },
+    {
+      "destination": {
+        "namespace": "argocd",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/envs.yaml",
+      "name": "bootstrap-dev",
+      "sources": [
+        {
+          "path": "environments/dev/argocd/apps",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        }
+      }
+    },
+    {
+      "destination": {
+        "namespace": "argocd",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/envs.yaml",
+      "name": "bootstrap-stage",
+      "sources": [
+        {
+          "path": "environments/stage/argocd/apps",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": null
+      }
+    },
+    {
+      "destination": {
+        "namespace": "argocd",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/envs.yaml",
+      "name": "bootstrap-prod",
+      "sources": [
+        {
+          "path": "environments/prod/argocd/apps",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": null
+      }
+    },
+    {
+      "destination": {
+        "namespace": "online-shop",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/legacy-online-shop.yaml",
+      "name": "legacy-online-shop",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "legacy-online-shop",
+            "values": "image:\n  repository: docker.io/dmitryzhuravlev/online-shop-frontend\n  tag: \"v0.10.4\"\nservice:\n  port: 8080\ndeployment:\n  env:\n    PORT: \"8080\"\n    PRODUCT_CATALOG_SERVICE_ADDR: \"productcatalogservice:3550\"\n    CURRENCY_SERVICE_ADDR: \"currencyservice:7000\"\n    CART_SERVICE_ADDR: \"cartservice:7070\"\n    RECOMMENDATION_SERVICE_ADDR: \"recommendationservice:8080\"\n    SHIPPING_SERVICE_ADDR: \"shippingservice:50051\"\n    CHECKOUT_SERVICE_ADDR: \"checkoutservice:5050\"\n    AD_SERVICE_ADDR: \"adservice:9555\"\nrollouts:\n  enabled: false\n  analysis:\n    prometheusAddress: http://prometheus-operated.monitoring:9090\n"
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "monitoring",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/observability-ingress.yaml",
+      "name": "observability-ingress",
+      "sources": [
+        {
+          "directory": {
+            "recurse": true
+          },
+          "path": "observability/ingress",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/apps/online-shop.yaml",
+      "name": "online-shop",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "online-shop",
+            "values": "image:\n  repository: docker.io/dmitryzhuravlev/online-shop-frontend\n  tag: \"v0.10.4\"\nservice:\n  port: 8080\ndeployment:\n  env:\n    PORT: \"8080\"\n    PRODUCT_CATALOG_SERVICE_ADDR: \"productcatalogservice:3550\"\n    CURRENCY_SERVICE_ADDR: \"currencyservice:7000\"\n    CART_SERVICE_ADDR: \"cartservice:7070\"\n    RECOMMENDATION_SERVICE_ADDR: \"recommendationservice:8080\"\n    SHIPPING_SERVICE_ADDR: \"shippingservice:50051\"\n    CHECKOUT_SERVICE_ADDR: \"checkoutservice:5050\"\n    AD_SERVICE_ADDR: \"adservice:9555\"\nrollouts:\n  enabled: true\n  name: frontend\n  analysis:\n    name: online-shop-slo-burnrate\n    prometheusAddress: http://prometheus-operated.monitoring:9090\n"
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "argocd",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "argocd/apps/root.yaml",
+      "name": "online-shop-platform",
+      "sources": [
+        {
+          "directory": {
+            "include": "envs-dev.yaml",
+            "recurse": true
+          },
+          "path": "argocd/apps/apps",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        }
+      }
+    },
+    {
+      "destination": {
+        "namespace": "monitoring",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "environments/dev/argocd/apps/monitoring-shared.yaml",
+      "name": "monitoring-shared-dev",
+      "sources": [
+        {
+          "chart": "kube-prometheus-stack",
+          "helm": {
+            "releaseName": "monitoring",
+            "valueFiles": [
+              "$values/observability/helm/kube-prometheus-stack/values.yaml",
+              "$values/environments/dev/values/kube-prometheus-stack-shared.yaml"
+            ]
+          },
+          "repoURL": "https://prometheus-community.github.io/helm-charts",
+          "targetRevision": "65.5.1"
+        },
+        {
+          "ref": "values",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true",
+          "ServerSideApply=true",
+          "Replace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "online-shop-dev",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "environments/dev/argocd/apps/online-shop-dev.yaml",
+      "name": "online-shop-dev",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "online-shop-dev",
+            "valueFiles": [
+              "$values/environments/dev/values/platform.yaml"
+            ]
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        },
+        {
+          "ref": "values",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "argocd",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "environments/dev/argocd/root.yaml",
+      "name": "online-shop-platform-dev",
+      "sources": [
+        {
+          "directory": {
+            "recurse": true
+          },
+          "path": "environments/dev/argocd/apps",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        }
+      }
+    },
+    {
+      "destination": {
+        "namespace": "monitoring-prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "environments/prod/argocd/apps/monitoring-prod.yaml",
+      "name": "monitoring-prod",
+      "sources": [
+        {
+          "chart": "kube-prometheus-stack",
+          "helm": {
+            "releaseName": "monitoring-prod",
+            "valueFiles": [
+              "$values/observability/helm/kube-prometheus-stack/values.yaml",
+              "$values/environments/prod/values/kube-prometheus-stack-prod.yaml"
+            ]
+          },
+          "repoURL": "https://prometheus-community.github.io/helm-charts",
+          "targetRevision": "65.5.1"
+        },
+        {
+          "ref": "values",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "online-shop-prod",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "environments/prod/argocd/apps/online-shop-prod.yaml",
+      "name": "online-shop-prod",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "online-shop-prod",
+            "valueFiles": [
+              "$values/environments/prod/values/platform.yaml"
+            ]
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        },
+        {
+          "ref": "values",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "syncOptions": [
+          "CreateNamespace=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "argocd",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "environments/prod/argocd/root.yaml",
+      "name": "online-shop-platform-prod",
+      "sources": [
+        {
+          "directory": {
+            "recurse": true
+          },
+          "path": "environments/prod/argocd/apps",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        }
+      }
+    },
+    {
+      "destination": {
+        "namespace": "argo-rollouts",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "environments/stage/argocd/apps/argo-rollouts-stage.yaml",
+      "name": "argo-rollouts-stage",
+      "sources": [
+        {
+          "chart": "argo-rollouts",
+          "helm": {
+            "releaseName": "argo-rollouts",
+            "valueFiles": [
+              "$values/environments/stage/values/argo-rollouts.yaml"
+            ]
+          },
+          "repoURL": "https://argoproj.github.io/argo-helm",
+          "targetRevision": "2.32.0"
+        },
+        {
+          "ref": "values",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true",
+          "RespectIgnoreDifferences=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "ingress-nginx",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "environments/stage/argocd/apps/ingress-nginx-metrics-stage.yaml",
+      "name": "ingress-nginx-metrics-stage",
+      "sources": [
+        {
+          "path": "environments/stage/argocd/ingress-nginx-metrics",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        }
+      }
+    },
+    {
+      "destination": {
+        "namespace": "monitoring",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "environments/stage/argocd/apps/monitoring-stage.yaml",
+      "name": "monitoring-stage",
+      "sources": [
+        {
+          "chart": "kube-prometheus-stack",
+          "helm": {
+            "releaseName": "monitoring",
+            "valueFiles": [
+              "$values/observability/helm/kube-prometheus-stack/values.yaml",
+              "$values/environments/stage/values/kube-prometheus-stack-shared.yaml",
+              "$values/environments/stage/values/kube-prometheus-stack.yaml"
+            ]
+          },
+          "repoURL": "https://prometheus-community.github.io/helm-charts",
+          "targetRevision": "65.5.1"
+        },
+        {
+          "ref": "values",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true",
+          "ServerSideApply=true",
+          "RespectIgnoreDifferences=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "online-shop-stage",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "environments/stage/argocd/apps/online-shop-stage.yaml",
+      "name": "online-shop-stage",
+      "sources": [
+        {
+          "helm": {
+            "releaseName": "online-shop-stage",
+            "valueFiles": [
+              "$values/environments/stage/values/platform.yaml"
+            ]
+          },
+          "path": "charts/platform",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        },
+        {
+          "ref": "values",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        },
+        "syncOptions": [
+          "CreateNamespace=true",
+          "RespectIgnoreDifferences=true",
+          "ServerSideApply=true"
+        ]
+      }
+    },
+    {
+      "destination": {
+        "namespace": "argocd",
+        "server": "https://kubernetes.default.svc"
+      },
+      "file": "environments/stage/argocd/root.yaml",
+      "name": "online-shop-platform-stage",
+      "sources": [
+        {
+          "directory": {
+            "recurse": true
+          },
+          "path": "environments/stage/argocd/apps",
+          "repoURL": "https://github.com/DimitryZH/sre-platform",
+          "targetRevision": "main"
+        }
+      ],
+      "syncPolicy": {
+        "automated": {
+          "prune": true,
+          "selfHeal": true
+        }
+      }
+    }
+  ],
+  "baseline": "d21d2c2bc9ae01504f6973a01168bb747cb0e5f9",
+  "conclusion": "No existing Application source consumes the preparation root; active inputs match baseline exactly",
+  "preparationRoot": "preparation/trail-supply",
+  "scope": "Repository static references only; no cluster or cloud inspection",
+  "unchangedActiveInputSha256": {
+    "argocd/apps/apps/argo-rollouts.yaml": "1551371317ab9c52a698679cc3270e5e933c9e6bc6c26a70dfc43afd56167030",
+    "argocd/apps/apps/backend-services.yaml": "d4b8555b985a79af85cd0ec401cc2cd26f8a193dfae6d3b34866bb57ac17933d",
+    "argocd/apps/apps/envs-dev.yaml": "bd070af291ded92d973a36351ee581937344567dd1636d4528c262a1bfbf80ad",
+    "argocd/apps/apps/envs.yaml": "281eecb539dcee83556bf609fc337185ae78a647e7668c9bc5477fd279e8ef08",
+    "argocd/apps/apps/legacy-online-shop.yaml": "ba228667728fc0ce0bf9cacaf9dd3472e2727e79c775a1f50901bde4b84b7d15",
+    "argocd/apps/apps/observability-ingress.yaml": "17672fb32f3a989cd320dd721932d3fa3b7ff5763e56587efb0ea1cc5fd9436f",
+    "argocd/apps/apps/online-shop.yaml": "3824dd82b22197c7397aa62089aa0734d8346ceff161586c8a338f9dc946b2b6",
+    "argocd/apps/root.yaml": "48fa5141b4b30c68924f69c5fc913331f2a2d47f7a9aaacb6d83eba315dcab4f",
+    "charts/online-shop-service/Chart.yaml": "684d3cd316df75b76f958830a6218f6a294f18fdc4768e23f3576c639ed655b1",
+    "charts/online-shop-service/templates/_helpers.tpl": "e91d6113d2a42d5e006e8994ccc227a14b4a4aa59fa4eec2217d499bacb469fd",
+    "charts/online-shop-service/templates/configmap.yaml": "0bf0d0e9fc661bd07e81a1c3ac5551316a7889061074a1ad212e9107ce98e6aa",
+    "charts/online-shop-service/templates/deployment.yaml": "5145a185cf65bf4e6a6e76eba211ab4416eb2fc3ca44f01fbf1f147239a0c8d9",
+    "charts/online-shop-service/templates/secret.yaml": "a2f4f485215ccee7ef17d9a95c60a189857d09370711cece26806f7d5effd8be",
+    "charts/online-shop-service/templates/service.yaml": "e8cf4a2692aa4366ccde68a53a219ac14dc5881eae898f7880bde8d38ea9ac4b",
+    "charts/online-shop-service/templates/serviceaccount.yaml": "b10272e44aee245aa3bdacac5a4855e1b7960860ec56bf8aeff9c7a3d3cbb878",
+    "charts/online-shop-service/templates/servicemonitor.yaml": "339f40c237d322eb6a93496648272adcacfa4429be3b7bb0e844cfa51409b4c2",
+    "charts/online-shop-service/values.yaml": "d17349b6148aae9d5eab09830451272915e1a5d99e83ad3f9ca43b458188f873",
+    "charts/platform/Chart.lock": "4bffb825052e102abab0f640dfd62529a53ca38790d5a034e55e4b5055866434",
+    "charts/platform/Chart.yaml": "c65b6d43607a5cdbd7a4e09e68f6488041489b4a7eacfd1238ee1b60b63b2104",
+    "charts/platform/charts/online-shop-service-0.1.0.tgz": "869b4d7b35d1f7fb97380b103e110536c5390a51d125d4d9c4b4454460b2e128",
+    "charts/platform/templates/_helpers.tpl": "63b2056f7cd046e97837107def3976b5abb276d2a9072138fa42e33eb1fcd933",
+    "charts/platform/templates/break-backend.yaml": "96f59c7b54a10eed7dd6846c83e2f9208f880449cff32bd67b3ee986d017ba41",
+    "charts/platform/templates/break-ingress.yaml": "af05b2f73b35f7433c2fa0ffb04bb61e4a47f95063d6a08b8ece7e1767efa4b1",
+    "charts/platform/templates/burn-rate-alerts.yaml": "1082bee58a05b71feb137cbb1c356ad685d8e7d419f0a1c31468d02b0cefc926",
+    "charts/platform/templates/frontend-canary-service.yaml": "9d66e0a520bf398d81de9e586669292a53556b1a013449c218e7c8889dc50fd9",
+    "charts/platform/templates/frontend-ingress.yaml": "a56d5c0ecaea11fedffa3f625ba276347ca969348968e4d370095fa51af26aef",
+    "charts/platform/templates/frontend-rollout.yaml": "fc63488f58848ee0026299905e748039b40925c05284054885e75d5a190a1e51",
+    "charts/platform/templates/frontend-slo-analysis.yaml": "6f372b812d69c64dbeebe97a3f8e555aca88d5c044e136fb6944dd3d9f993c08",
+    "charts/platform/templates/frontend-slo-check-analysis-template.yaml": "616c004e0698bd4b32f6de7e0733a5d5791dee3fa780700fb4bacf6136b5d494",
+    "charts/platform/templates/prometheus-rules.yaml": "f7c46407a99c32887fb3d309effa095fcb0bbdbde730e7b76bebbbe94e5a9d7c",
+    "charts/platform/values.yaml": "3d7b8405c81d1f6c29a332af310cb8c1b23f00763bda623f92d2ffece9ff9960",
+    "environments/README.md": "24e599711b95e5f160015d6740c1372ca65ab1f88e0c7cc0b92e14f98d99a178",
+    "environments/dev/argocd/apps/monitoring-shared.yaml": "47d4651d09b89763659923467d0c67425149d796d05a7383f63581f3dc60d9cd",
+    "environments/dev/argocd/apps/online-shop-dev.yaml": "0c973b1b51bf7aa4a72831364e65cf07a70ee1cda5d6f00641f7220e883eadb5",
+    "environments/dev/argocd/root.yaml": "48c46316eca1467e48bfe7bc1f578d6ab3aa88abbebe34de1a702e854eafde01",
+    "environments/dev/values/kube-prometheus-stack-shared.yaml": "436a9c717eed11c25ea257a96e99ec9673d6af4f6c1b036678e767188a92d051",
+    "environments/dev/values/platform.yaml": "3ceea6ddcce24595fb857a7aff95a114c64a06ddffd40245f0d7be40e9e8c96e",
+    "environments/prod/argocd/apps/monitoring-prod.yaml": "242b7809c8cdeb7af7353e990c71a36110cb07a429c0d64f4104139e7eec8897",
+    "environments/prod/argocd/apps/online-shop-prod.yaml": "5b2e41069533f3de1db143fd591f278b3d945323db4f365a55706f043572e19a",
+    "environments/prod/argocd/root.yaml": "390ad6aa9491450c6ff83d64a798f74f7c4e2ac3e8294e09bc132a626cfe82bd",
+    "environments/prod/values/kube-prometheus-stack-prod.yaml": "8fdb6c7cabf5d17425a780ae0cd7a775d0eafc0c461e7928851497ac80917b92",
+    "environments/prod/values/platform.yaml": "e8ba65a714fe4084682e8e7d80aab9b45559c49f111e192f1408d15c310e9b2e",
+    "environments/stage/argocd/apps/argo-rollouts-stage.yaml": "69092da607846d18950044ccca13d6188cd7056e111ae4cb5425069f81c7fe08",
+    "environments/stage/argocd/apps/ingress-nginx-metrics-stage.yaml": "d9910e1c05255593e9a47f267916f3c7cb5ee4f5fa21ebaeadb6655ffd7e023e",
+    "environments/stage/argocd/apps/monitoring-stage.yaml": "38d5d70e8b30511a6d0b7a8faad34319ab9521b03012b752d5b9df78debea65f",
+    "environments/stage/argocd/apps/online-shop-stage.yaml": "efc2ae1e95a73780fa2b6891561f58aa0528699d51658b7705ed4c91a5b7ea7c",
+    "environments/stage/argocd/ingress-nginx-metrics/servicemonitor.yaml": "5c480524f31da9b52f3e330b0ee994de459465318c5b2f7cbf34405e5e75da7a",
+    "environments/stage/argocd/root.yaml": "c8f4f740fc9f9d7231b76d143c69602388fa0ac98559d5ef95369fdf905c4179",
+    "environments/stage/values/argo-rollouts.yaml": "1583dc7d30f41d3dca6d543cde96b2ff7339f8c8e3a8cdd8d5a92daaf37c2e63",
+    "environments/stage/values/argocd.yaml": "5b320c00d8af949ac63c269ad68783c2f795579f3d569a496d640b0e27892ce4",
+    "environments/stage/values/ingress-nginx.yaml": "1674146b60833fdf624eaae46dd4e015d4aea2f5b21ddf40649d54df896269d9",
+    "environments/stage/values/kube-prometheus-stack-shared.yaml": "a1012540c57dda50625c467f40152645c1f617fb6adcc6c8c53ca83ad0b60f34",
+    "environments/stage/values/kube-prometheus-stack.yaml": "9c09e167c0a39f003b301562b717ef15ddd813761fff4f9491228e721315762a",
+    "environments/stage/values/platform.yaml": "61e7bbb6c9caee43926e9444f51aca75cd1878b18b22ffaedd82c7037e977454"
+  }
+}

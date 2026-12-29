@@ -1,0 +1,21 @@
+controller:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 75m
+      memory: 128Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+  createClusterRole: false
+  extraArgs:
+  - --namespaced
+  - --namespace=online-shop-dev
+  metrics:
+    enabled: true
+dashboard:
+  enabled: false
+serviceAccount:
+  create: true
+  name: trail-supply-rollouts
+createClusterAggregateRoles: false

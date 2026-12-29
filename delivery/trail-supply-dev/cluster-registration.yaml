@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: trail-supply-in-cluster
+  namespace: argocd
+  labels:
+    argocd.argoproj.io/secret-type: cluster
+type: Opaque
+stringData:
+  name: trail-supply-dev
+  server: https://kubernetes.default.svc
+  namespaces: online-shop-dev
+  clusterResources: 'false'
+  config: '{}'

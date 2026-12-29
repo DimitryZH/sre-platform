@@ -1,0 +1,81 @@
+dex:
+  enabled: false
+notifications:
+  enabled: false
+applicationSet:
+  replicas: 0
+redis-ha:
+  enabled: false
+controller:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 200m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  serviceAccount:
+    create: true
+    name: trail-supply-argocd-controller
+repoServer:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 250m
+      memory: 384Mi
+  serviceAccount:
+    create: true
+    name: trail-supply-argocd-repo
+server:
+  replicas: 1
+  resources:
+    requests:
+      cpu: 75m
+      memory: 128Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+  service:
+    type: ClusterIP
+  ingress:
+    enabled: false
+  serviceAccount:
+    create: true
+    name: trail-supply-argocd-server
+redis:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 150m
+      memory: 128Mi
+  serviceAccount:
+    create: true
+    name: trail-supply-argocd-redis
+redisSecretInit:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 100m
+      memory: 128Mi
+createClusterRoles: false
+createAggregateRoles: false
+configs:
+  cm:
+    application.resourceTrackingMethod: annotation
+    resource.inclusions: "- apiGroups:\n  - ''\n  - apps\n  - argoproj.io\n  clusters:\n\
+      \  - https://kubernetes.default.svc\n  kinds:\n  - Deployment\n  - ReplicaSet\n\
+      \  - Pod\n  - Service\n  - ConfigMap\n  - Rollout\n"
+  rbac:
+    policy.default: role:readonly
+global:
+  nodeSelector:
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64

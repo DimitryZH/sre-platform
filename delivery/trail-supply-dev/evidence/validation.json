@@ -1,0 +1,109 @@
+{
+  "baseRevision": "cf9a91618fc3b2dd115aaa48ff941b23ff8c5c83",
+  "containerVerification": {
+    "approval": "verified-as-observed; current authorization not checked; deployment authorization not granted",
+    "checks": [
+      {
+        "diagnostics": [],
+        "id": "release",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "approval",
+        "status": "pass"
+      },
+      {
+        "diagnostics": [],
+        "id": "sre",
+        "status": "pass"
+      }
+    ],
+    "reportSha256": "50efdda7db878a72c5e12d5936268aa61ff87446aa2cb1c283a6385a007e6b3e",
+    "result": "snapshot_handoff_verified",
+    "revision": "4d916edd22f4e806b76ce77bc128c86dccf2cd6e"
+  },
+  "finalDelivery": "Materialize the actual full committed implementation SHA into ignored local output, then run parity; intentionally not self-referential in this commit.",
+  "inputHashesNormalizedLF": {
+    "delivery/trail-supply-dev/appproject.yaml": "f6002ac6e9f9addd3ffe2a5b91ab45fd04fb67fc1535360077356f029d612ead",
+    "delivery/trail-supply-dev/checks.py": "89c10f40a66ff837bf41b3026f7ddafc916d09c55b6c8b730e3f0f2804e33b84",
+    "delivery/trail-supply-dev/cluster-registration.yaml": "0c8457f559600c7b65b94d93524e814f14267d512b747b33dea10b23c4c4d1ee",
+    "delivery/trail-supply-dev/generated/image-values.json": "19d759232e4c0f63b188798d8a0fe81f11b08f3d3a9fd0a671f8964e88cc1d44",
+    "delivery/trail-supply-dev/inputs.json": "404fe92795b0788aa90996e6d5b5ce8b83d1851da8ac75027ef7d9431975a14f",
+    "delivery/trail-supply-dev/namespaces.yaml": "f24934e839aa694c2f4cbc2ec640a8ce4bcf54dea37c196a1afaec9641f902ca",
+    "delivery/trail-supply-dev/network-policy.yaml": "a26d0c63af6f847e700b24efcf978950f2a4474eddfe272cba1e321bd448cff2",
+    "delivery/trail-supply-dev/rbac.yaml": "e97b87d58491e7ad4e4830fd61c7c98d006dd0ea665e5228d8db8e397a6aaa30",
+    "delivery/trail-supply-dev/tests.py": "e4b99d78acdd46be60c7af13c1cc7ce493e5dec4a6e47caf3352449cc79475fa",
+    "delivery/trail-supply-dev/tool.py": "5680e5221820b7b4414bbb423840e97370758ecac15823f3e54a214fd4149af3",
+    "delivery/trail-supply-dev/values/argo-cd.yaml": "475c4e2f5c28a20de24bdf3e415068e189156fa927cc71e768a32de9e31997ac",
+    "delivery/trail-supply-dev/values/argo-rollouts.yaml": "05837db790386b991856200b37a2c757879a4439146e2b6321ae04ffde2d6c22",
+    "delivery/trail-supply-dev/values/kube-prometheus-stack.yaml": "cd4fdd2171ffec5736bdfb33b6bac2e147d0a70f10aa00f77e14a5bdffb143d7",
+    "terraform/dev-bootstrap/main.tf": "5d60c43e6639ebb2b42853e705cb2c81f2687e1f99dc7e4533cd8146bde81042",
+    "terraform/dev-bootstrap/outputs.tf": "690eb133567c4c4565493a7253ea0d23ffb5888ef644753d9e6dbe756f3d74ff",
+    "terraform/dev-bootstrap/variables.tf": "a6330eba6fa24ddf355dec3bf79a6eb5b88277f2b5906b9d54050d9bb85ea04a",
+    "terraform/dev-bootstrap/versions.tf": "c9c84a31b8f50c6984441ab5eeeb98ee18c57e47c8121bedc48aaa1a81b6cb57",
+    "terraform/dev-runtime/main.tf": "8b42a4cfb45b65a380d4148aa6c272a10b3cadbe9c7957151c0e7756c13ed13b",
+    "terraform/dev-runtime/outputs.tf": "1341a13ed0427e92e6dc0adff180c3a97a466769bd52215c7e54c439a52230e8",
+    "terraform/dev-runtime/variables.tf": "9e8bf77fe32907f4c304e17979e1b7c2eaec922d97f9890f53daa40a2e69e710",
+    "terraform/dev-runtime/versions.tf": "75d819369dbdb07ed626bd7ce5c30f9b0b2dba11e8346c2318ab874f0cfbebc0"
+  },
+  "policy": {
+    "bootstrapResourceBlocks": 12,
+    "diskQuota": {
+      "DISKS_TOTAL_GB": 100,
+      "SSD_TOTAL_GB": 10,
+      "peakGiB": 110,
+      "steadyGiB": 60
+    },
+    "fixedNodes": 1,
+    "platform": {
+      "applicationPlusPlatformRequests": [
+        2235,
+        2744
+      ],
+      "knownCRGeneratedResources": "One Prometheus Pod plus reloader/init maxima and 10Gi PVC; actual Operator PodSpec remains a pre-activation inspection gate",
+      "steadyCpuLimitM": 2600,
+      "steadyCpuRequestM": 965,
+      "steadyMemoryLimitMi": 3136,
+      "steadyMemoryRequestMi": 1632,
+      "temporaryJob": [
+        50,
+        64,
+        100,
+        128
+      ],
+      "withSurgeJobSystemHeadroomRequests": [
+        3585,
+        4920
+      ]
+    },
+    "references": {
+      "activation": "none; materialization is separate, first manual sync requires authorization",
+      "inspectedApplications": 32
+    },
+    "runtimeResourceBlocks": 10
+  },
+  "remainingGates": [
+    "owner review and separate execution approvals",
+    "fresh private inputs, authority, billing, quotas and registry availability",
+    "supported exact GKE 1.37+ patch and measured allocatable",
+    "running Argo/controller/RBAC/CR-generated PodSpec and Redis acceptance",
+    "telemetry/SLO expansion"
+  ],
+  "scope": "offline repository implementation only; no cloud, remote state, container or cluster operations",
+  "terraform": {
+    "backendFreeInit": "pass; local provider mirror, readonly dependency locks",
+    "fmt": "pass",
+    "provider": "8.12.0",
+    "validate": "pass; both roots",
+    "version": "1.17.3"
+  },
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "result": "pass",
+    "scope": "Real committed scratch copy of delivery inputs, actual Helm binaries; no deployment/runtime/approval fabrication",
+    "skips": 0,
+    "tests": 14
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "containerRevision": "4d916edd22f4e806b76ce77bc128c86dccf2cd6e",
+  "sreCandidateRevision": "f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4",
+  "approvedDescriptor": "docs/evidence/issue-21/approved-sre-f7cc97a/descriptor.json",
+  "approvedDescriptorSha256": "2a28525df358f340502263fcf1457cd1a7f5456fce82ffc5502dcd55ee7ce4f1",
+  "nativeHelmVersion": "v4.3.3",
+  "verifierHelmVersion": "v3.17.3",
+  "terraformVersion": "1.17.3",
+  "googleProviderVersion": "8.12.0",
+  "charts": {
+    "argo-cd": {
+      "version": "10.20.14",
+      "archive": "charts/argo-cd-10.20.14.tgz",
+      "sha256": "7968492da54e6185dfcdb87d51b15cea29b8a07025e263111d20bc77a2e5fb43",
+      "namespace": "argocd"
+    },
+    "argo-rollouts": {
+      "version": "2.44.2",
+      "archive": "charts/argo-rollouts-2.44.2.tgz",
+      "sha256": "b18653d5b25ae50e46cf856570d2794a35f81e8affbb843590fd496abf6aff13",
+      "namespace": "argo-rollouts"
+    },
+    "kube-prometheus-stack": {
+      "version": "96.11.1",
+      "archive": "charts/kube-prometheus-stack-96.11.1.tgz",
+      "sha256": "1127cfb0cdc3615b8a60936d3001a1bc471fdec05eef4a299ef513e6eaf6ff6f",
+      "namespace": "monitoring"
+    }
+  }
+}

@@ -1,0 +1,449 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: trail-supply-argocd-app
+  namespace: online-shop-dev
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - configmaps
+  verbs: &id001
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  verbs: *id001
+- apiGroups:
+  - argoproj.io
+  resources:
+  - rollouts
+  verbs: *id001
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  - events
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - replicasets
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: trail-supply-argocd-app
+  namespace: online-shop-dev
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: trail-supply-argocd-app
+subjects:
+- kind: ServiceAccount
+  name: trail-supply-argocd-controller
+  namespace: argocd
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: trail-supply-argocd-discovery
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - namespaces
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: trail-supply-argocd-discovery
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: trail-supply-argocd-discovery
+subjects:
+- kind: ServiceAccount
+  name: trail-supply-argocd-controller
+  namespace: argocd
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: trail-supply-rollouts
+  namespace: online-shop-dev
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  - services
+  - endpoints
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+  - patch
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+  - update
+- apiGroups:
+  - apps
+  resources:
+  - replicasets
+  verbs: &id001
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - apps
+  resources:
+  - replicasets/scale
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - argoproj.io
+  resources:
+  - rollouts
+  - rollouts/status
+  - rollouts/finalizers
+  - experiments
+  - experiments/status
+  - analysisruns
+  - analysisruns/status
+  - analysistemplates
+  verbs: *id001
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - ingresses
+  verbs: &id002
+  - get
+  - list
+  - watch
+- apiGroups:
+  - batch
+  resources:
+  - jobs
+  verbs: *id002
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: trail-supply-rollouts
+  namespace: online-shop-dev
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: trail-supply-rollouts
+subjects:
+- kind: ServiceAccount
+  name: trail-supply-rollouts
+  namespace: argo-rollouts
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: trail-supply-rollouts-notifications
+  namespace: argo-rollouts
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+  resourceNames:
+  - argo-rollouts-notification-secret
+  - argo-rollouts-notification-configmap
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: trail-supply-rollouts-notifications
+  namespace: argo-rollouts
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: trail-supply-rollouts-notifications
+subjects:
+- kind: ServiceAccount
+  name: trail-supply-rollouts
+  namespace: argo-rollouts
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: trail-supply-rollouts-discovery
+rules:
+- apiGroups:
+  - argoproj.io
+  resources:
+  - clusteranalysistemplates
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: trail-supply-rollouts-discovery
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: trail-supply-rollouts-discovery
+subjects:
+- kind: ServiceAccount
+  name: trail-supply-rollouts
+  namespace: argo-rollouts
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: trail-supply-prometheus-discovery
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - nodes
+  - services
+  - endpoints
+  - pods
+  - namespaces
+  verbs: &id001
+  - get
+  - list
+  - watch
+- apiGroups:
+  - discovery.k8s.io
+  resources:
+  - endpointslices
+  verbs: *id001
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: trail-supply-prometheus-discovery
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: trail-supply-prometheus-discovery
+subjects:
+- kind: ServiceAccount
+  name: trail-supply-prometheus
+  namespace: monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: trail-supply-state-metrics
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - nodes
+  - pods
+  - namespaces
+  verbs: &id001
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - replicasets
+  - statefulsets
+  - daemonsets
+  verbs: *id001
+- apiGroups:
+  - batch
+  resources:
+  - jobs
+  verbs: *id001
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: trail-supply-state-metrics
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: trail-supply-state-metrics
+subjects:
+- kind: ServiceAccount
+  name: trail-supply-state-metrics
+  namespace: monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: trail-supply-prometheus-operator
+  namespace: monitoring
+rules:
+- apiGroups:
+  - monitoring.coreos.com
+  resources:
+  - prometheuses
+  - prometheuses/status
+  - prometheuses/finalizers
+  - prometheusrules
+  - servicemonitors
+  - podmonitors
+  - probes
+  - scrapeconfigs
+  - prometheusagents
+  - prometheusagents/status
+  - alertmanagers
+  - alertmanagerconfigs
+  - thanosrulers
+  verbs: &id001
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - apps
+  resources:
+  - statefulsets
+  verbs: *id001
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  - configmaps
+  - services
+  verbs: *id001
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  - persistentvolumeclaims
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: trail-supply-prometheus-operator
+  namespace: monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: trail-supply-prometheus-operator
+subjects:
+- kind: ServiceAccount
+  name: trail-supply-prometheus-operator
+  namespace: monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: trail-supply-prometheus-operator-discovery
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - namespaces
+  verbs: &id001
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apiextensions.k8s.io
+  resources:
+  - customresourcedefinitions
+  verbs: *id001
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: trail-supply-prometheus-operator-discovery
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: trail-supply-prometheus-operator-discovery
+subjects:
+- kind: ServiceAccount
+  name: trail-supply-prometheus-operator
+  namespace: monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: trail-supply-rollouts-notifications-app
+  namespace: online-shop-dev
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+  resourceNames:
+  - argo-rollouts-notification-secret
+  - argo-rollouts-notification-configmap
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: trail-supply-rollouts-notifications-app
+  namespace: online-shop-dev
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: trail-supply-rollouts-notifications-app
+subjects:
+- kind: ServiceAccount
+  name: trail-supply-rollouts
+  namespace: argo-rollouts

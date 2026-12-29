@@ -1,0 +1,121 @@
+grafana:
+  enabled: false
+alertmanager:
+  enabled: false
+defaultRules:
+  create: false
+kubeStateMetrics:
+  enabled: true
+nodeExporter:
+  enabled: true
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 100m
+      memory: 128Mi
+  rbac:
+    create: false
+  serviceAccount:
+    create: true
+    name: trail-supply-state-metrics
+  collectors:
+  - nodes
+  - pods
+  - namespaces
+  - deployments
+  - replicasets
+  - statefulsets
+  - daemonsets
+  - jobs
+prometheus-node-exporter:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+prometheusOperator:
+  tls:
+    enabled: false
+  resources:
+    requests:
+      cpu: 75m
+      memory: 128Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+  admissionWebhooks:
+    enabled: false
+    patch:
+      enabled: false
+  prometheusConfigReloader:
+    resources:
+      requests:
+        cpu: 20m
+        memory: 64Mi
+      limits:
+        cpu: 100m
+        memory: 128Mi
+  serviceAccount:
+    create: true
+    name: trail-supply-prometheus-operator
+  namespaces:
+    releaseNamespace: true
+    additional: []
+  kubeletService:
+    enabled: false
+prometheus:
+  prometheusSpec:
+    replicas: 1
+    resources:
+      requests:
+        cpu: 300m
+        memory: 512Mi
+      limits:
+        cpu: 750m
+        memory: 1024Mi
+    retention: 6h
+    retentionSize: 1GiB
+    scrapeInterval: 30s
+    evaluationInterval: 30s
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: standard-rwo
+          accessModes:
+          - ReadWriteOnce
+          resources:
+            requests:
+              storage: 10Gi
+    serviceAccountName: trail-supply-prometheus
+    serviceMonitorNamespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: monitoring
+    podMonitorNamespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: monitoring
+    ruleNamespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: monitoring
+  serviceAccount:
+    create: true
+    name: trail-supply-prometheus
+global:
+  rbac:
+    create: false
+kubelet:
+  enabled: false
+kubeApiServer:
+  enabled: false

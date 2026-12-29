@@ -153,6 +153,36 @@ avoid the window; budget/quota still allow a single temporary node-pool surge.
 
 ## Current official price basis, USD
 
+### Disk footprint and regional quota mapping
+
+| Planned phase | pd-standard: `DISKS_TOTAL_GB` | pd-balanced: `SSD_TOTAL_GB` | Combined provisioned footprint |
+| --- | ---: | ---: | ---: |
+| Steady: one boot disk and Prometheus PVC | 50GiB | 10GiB | 60GiB |
+| One temporary initial/surge node, incremental | +50GiB | +0GiB | +50GiB |
+| Peak: two boot disks and the same PVC | 100GiB | 10GiB | 110GiB |
+| Additional reserve beyond that peak | 0GiB | 0GiB | 0GiB |
+
+The [official allocation guide](https://docs.cloud.google.com/compute/resource-usage#disk_quota)
+assigns standard PD to the standard-capacity pool and balanced PD to the SSD-backed
+pool; the [official regions API example](https://docs.cloud.google.com/compute/docs/regions-zones/viewing-regions-zones)
+uses the underscore metric names above. Quota amounts are labelled GB by GCP;
+this calculation uses provisioned GiB disk sizes. All planned disks are zonal:
+no regional-PD replication multiplier, Hyperdisk or Local SSD quota applies.
+Redis tmpfs consumes memory, and GCS state consumes object storage, not either PD
+quota. They are not additional disk-quota entries.
+
+Before baseline creation, require `limit - usage >= 100` for `DISKS_TOTAL_GB` and
+`>= 10` for `SSD_TOTAL_GB` in the selected region. During steady operation with
+the boot/PVC already allocated, the temporary node needs another 50 standard
+quota units; do not add the existing 60 again. One initial or surge node is
+budgeted at a time, never both concurrently. No unexplained 1010GiB minimum or
+extra allocation is proposed. Retained disks, changed sizes or overlapping node
+lifecycles require recalculation before execution; current usage is not checked
+in this planning issue. The unchanged baseline prices below cover steady disks;
+the temporary boot disk is charged only while provisioned within the window.
+
+### Cost assumptions
+
 Assumptions: Iowa/us-central1, Linux on-demand, six hours, no CUD/Spot/trial/tax or
 free-credit assumptions, one NAT address, 50GiB boot disk, 10GiB Prometheus PVC.
 Billing currency conversion/contract prices can differ; reconfirm before apply.

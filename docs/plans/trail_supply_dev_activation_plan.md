@@ -151,10 +151,24 @@ E2 availability, organization policies (private nodes, external NAT address,
 service-account creation/impersonation), DNS endpoint client access and permissions.
 Check **targeted prerequisites**, not an inventory for old platform resources:
 regional E2/CPU quota at least 8 vCPU, two instances/in-use node slots for one
-upgrade surge node, at least 1010GiB disk quota, one regional external NAT IPv4,
+temporary initial/surge node, one regional external NAT IPv4,
 one network/subnet/router/NAT and GKE cluster/node-pool quota. Check separate
 all-regions CPU and relevant disk/API operation quotas where enforced. These are
 required headroom categories, not claims of granted quota or available capacity.
+
+Disk capacity is **60GiB steady** (50GiB boot + 10GiB Prometheus) and **110GiB
+peak** (two 50GiB boot disks + one 10GiB PVC). Before creating this footprint,
+require regional free quota of **100GiB in `DISKS_TOTAL_GB`** for pd-standard and
+**10GiB in `SSD_TOTAL_GB`** for pd-balanced; these are separate pools, not a single
+110GiB quota. The [allocation guide](https://docs.cloud.google.com/compute/resource-usage#disk_quota)
+maps disk types; the [regions API example](https://docs.cloud.google.com/compute/docs/regions-zones/viewing-regions-zones)
+shows these `quotas[].metric` names. The guide also labels them `DISKS-TOTAL-GB`
+and `SSD-TOTAL-GB`. Its quota labels say GB; amounts here follow provisioned disk
+GiB sizes, not filesystem usage. The extra 50GiB boot disk is the planned reserve;
+no additional disk margin is required for the stated serial initial/surge lifecycle.
+Subtract existing usage separately per metric at execution; if the baseline/PVC
+already exist, their consumption must not be counted twice. Retained disks or
+more overlapping nodes require a new calculation. See the appendix's quota table.
 
 Use Regular release channel, supported regional patch `<GKE_REGULAR_PATCH>` selected
 at execution; record control-plane/node versions and maintenance window. The

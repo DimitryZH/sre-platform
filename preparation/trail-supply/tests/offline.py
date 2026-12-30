@@ -111,6 +111,7 @@ class Candidate(unittest.TestCase):
             ports = {p["name"] for p in c["ports"]}
             for key in ("readinessProbe", "livenessProbe"):
                 probe = c[key]
+                self.assertEqual(1, sum(probe.get(handler) is not None for handler in ("httpGet", "tcpSocket", "exec", "grpc")), (r["metadata"]["name"], key))
                 action = probe.get("httpGet", probe.get("tcpSocket"))
                 self.assertIn(action["port"], ports)
                 self.assertNotIn("exec", probe)

@@ -143,6 +143,7 @@ frontend:
       memory: 128Mi
   probes:
     readiness:
+      tcpSocket: null
       httpGet:
         path: /
         port: http
@@ -151,6 +152,7 @@ frontend:
       timeoutSeconds: 3
       failureThreshold: 6
     liveness:
+      tcpSocket: null
       httpGet:
         path: /
         port: http

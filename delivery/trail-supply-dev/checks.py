@@ -8,9 +8,9 @@ import subprocess
 
 import hcl2
 import yaml
-from tool import BUNDLE, ROOT, require
+from tool import BUNDLE, CANDIDATE, ROOT, require
 
-BASE = "cf9a91618fc3b2dd115aaa48ff941b23ff8c5c83"
+BASE = CANDIDATE
 
 
 def configuration(directory):

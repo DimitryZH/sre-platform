@@ -11,16 +11,16 @@ import tempfile
 import yaml
 from container_platform.dependency import canonical, digest
 from container_platform.handoff import read_git, release_inputs
-from container_platform.release_approval import schema_check
+from container_platform.release_approval import schema_check, verify_snapshot
 from container_platform.sre_verify import chart_inputs, documents, helm_render, input_hashes
 
 BUNDLE = Path(__file__).resolve().parent
 ROOT = BUNDLE.parents[1]
 PREFIX = "delivery/trail-supply-dev"
-CONTAINER = "4d916edd22f4e806b76ce77bc128c86dccf2cd6e"
-CANDIDATE = "f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4"
-DESCRIPTOR = "docs/evidence/issue-21/approved-sre-f7cc97a/descriptor.json"
-DESCRIPTOR_HASH = "2a28525df358f340502263fcf1457cd1a7f5456fce82ffc5502dcd55ee7ce4f1"
+CONTAINER = "0621983401fcc0e29561f1745962a3d4b13e15ce"
+CANDIDATE = "81240e8262f25d66bd2d69c18e5bf8b37987bd5d"
+DESCRIPTOR = "docs/evidence/issue-21/approved-sre-81240e8/descriptor.json"
+DESCRIPTOR_HASH = "c811b6318acd4b20b9a0116e2f9eb837a2c701dcb5f2e30d6c11065c09cd31df"
 IMAGE_PATH = PREFIX + "/generated/image-values.json"
 
 
@@ -34,11 +34,19 @@ def write_json(path, value):
 
 
 def approved_context(container, repository=ROOT):
+    lock = json.loads((BUNDLE / "inputs.json").read_bytes())
+    require({key: lock.get(key) for key in ("containerRevision", "sreCandidateRevision", "approvedDescriptor", "approvedDescriptorSha256")} == {
+        "containerRevision": CONTAINER, "sreCandidateRevision": CANDIDATE,
+        "approvedDescriptor": DESCRIPTOR, "approvedDescriptorSha256": DESCRIPTOR_HASH},
+        "Delivery pins disagree with inputs.json")
     raw = read_git(container, CONTAINER, DESCRIPTOR)
     require(digest(raw) == DESCRIPTOR_HASH, "Approved descriptor bytes changed")
     descriptor = json.loads(raw)
     schema_check(descriptor, "gitops-handoff-v1.schema.json")
     require(descriptor["sre"]["revision"] == CANDIDATE, "Unexpected SRE binding")
+    approval = descriptor["approval"]
+    require(approval is not None, "Approved descriptor requires owner approval evidence")
+    verify_snapshot(read_git(container, approval["revision"], approval["path"]), approval, descriptor["release"])
     images, identities, profile = release_inputs(descriptor, container)
     inputs = chart_inputs(repository, CANDIDATE, descriptor["sre"]["chart"])
     require(digest(canonical(input_hashes(inputs))) == descriptor["sre"]["chartInputsSha256"], "Candidate chart hash mismatch")
@@ -60,7 +68,7 @@ def application(revision, descriptor):
             "project": "trail-supply-dev",
             "destination": {"server": "https://kubernetes.default.svc", "namespace": sre["namespace"]},
             "sources": [
-                {"repoURL": sre["repository"], "targetRevision": CANDIDATE,
+                {"repoURL": sre["repository"], "targetRevision": revision,
                  "path": sre["chart"], "helm": {"releaseName": sre["releaseName"],
                     "kubeVersion": descriptor["renderer"]["kubeVersion"],
                     "apiVersions": descriptor["renderer"]["apiVersions"],
@@ -69,10 +77,19 @@ def application(revision, descriptor):
             "syncPolicy": {"syncOptions": ["FailOnSharedResource=true"]}}}
 
 
+def delivery_chart_inputs(repository, revision, descriptor, approved_inputs):
+    # Argo CD cannot check out different revisions of the same repository for
+    # a chart and its $values. Bind both to one SHA, without changing approval.
+    inputs = chart_inputs(repository, revision, descriptor["sre"]["chart"])
+    require(inputs == approved_inputs, "Delivery source changed approved chart/dependency bytes")
+    return inputs
+
+
 def materialize(repository, container, revision, output):
     descriptor, images, inputs, runtime = approved_context(container, repository)
     # read_git rejects moving refs, missing commits, symlinks and submodules.
     require(read_git(repository, revision, PREFIX + "/tool.py").replace(b"\r\n", b"\n") == Path(__file__).read_bytes().replace(b"\r\n", b"\n"), "Run the tool from the requested delivery revision")
+    delivery_chart_inputs(repository, revision, descriptor, inputs)
     app = application(revision, descriptor)
     for ref in descriptor["sre"]["values"]:
         require(read_git(repository, revision, ref["path"]) == read_git(repository, CANDIDATE, ref["path"]), "Delivery source changed approved runtime bytes")
@@ -147,6 +164,7 @@ def native_render(executable, inputs, value_inputs, sre, renderer):
 
 def parity(repository, container, revision, directory, helm4, helm3="helm"):
     descriptor, images, inputs, runtime = approved_context(container, repository)
+    delivery_inputs = delivery_chart_inputs(repository, revision, descriptor, inputs)
     directory = Path(directory)
     app = json.loads((directory / "application.json").read_bytes())
     require(app == application(revision, descriptor), "Application differs from exact manual immutable delivery contract")
@@ -167,12 +185,13 @@ def parity(repository, container, revision, directory, helm4, helm3="helm"):
     for ref in descriptor["sre"]["values"]:
         require(read_git(repository, revision, ref["path"]) == read_git(repository, CANDIDATE, ref["path"]), "Values source SHA changed runtime bytes")
     effective, approved_resources, provenance = helm_render(inputs, runtime, images, descriptor["renderer"], descriptor["sre"], helm3)
-    actual_resources, native = native_render(helm4, inputs, actual_values, descriptor["sre"], descriptor["renderer"])
+    actual_resources, native = native_render(helm4, delivery_inputs, actual_values, descriptor["sre"], descriptor["renderer"])
     require(normalized(approved_resources) == normalized(actual_resources), "Native delivery resources differ from approved render")
     target_renderer = dict(descriptor["renderer"], kubeVersion="1.37.0")
-    target_resources, target_native = native_render(helm4, inputs, actual_values, descriptor["sre"], target_renderer)
+    target_resources, target_native = native_render(helm4, delivery_inputs, actual_values, descriptor["sre"], target_renderer)
     require(normalized(approved_resources) == normalized(target_resources), "Proposed GKE capability render differs from approved render")
     return {"result": "offline_native_helm_parity", "deliveryRevision": revision,
+            "chartSourceRevision": revision, "approvedChartBytesEqual": True,
             "approvedSreRevision": CANDIDATE, "containerRevision": CONTAINER,
             "approvedDescriptorSha256": DESCRIPTOR_HASH, "resources": len(actual_resources),
             "native": native, "proposedGkeCapabilities": target_native, "approvedRendering": provenance,

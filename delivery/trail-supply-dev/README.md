@@ -1,7 +1,8 @@
 # Trail Supply isolated dev implementation
 
-Related to #38. This directory is preparation, outside active GitOps paths. No
-infrastructure, remote state, cluster, container or application has been started.
+Related to #38. This directory remains outside active GitOps paths. This update
+prepares offline delivery artifacts; it does not execute infrastructure or
+application operations.
 The accepted [plan](../../docs/plans/trail_supply_dev_activation_plan.md) and
 [planning basis](../../docs/evidence/trail_supply_dev_planning_basis.md) remain
 the authority for separate owner authorization of each future execution stage.
@@ -15,23 +16,45 @@ under `preparation/trail-supply/` without changes. `generated/image-values.json`
 is canonical Container tooling output from the approved descriptor, never a
 second hand-maintained image inventory. Controller images come from pinned charts.
 
+The approved SRE candidate is `81240e8262f25d66bd2d69c18e5bf8b37987bd5d`.
+Container merge `0621983401fcc0e29561f1745962a3d4b13e15ce` supplies
+`docs/evidence/issue-21/approved-sre-81240e8/descriptor.json`, SHA-256
+`c811b6318acd4b20b9a0116e2f9eb837a2c701dcb5f2e30d6c11065c09cd31df`.
+Its owner review is [6566475234](https://github.com/DimitryZH/container-platform/pull/23#pullrequestreview-6566475234).
+Historical and blocked evidence remain unchanged in Container. Canonical release,
+profile, image pins and controller chart/tool versions are unchanged. The
+materializer verifies the actual snapshot reference and exact release binding;
+the checked-in lock must agree with its immutable tooling pins.
+
 The standalone AppProject only permits the application namespace and its four
 approved resource kinds. `tool.py materialize` creates the standalone manual-sync
-Application after committing implementation. Its chart source is the approved
-SRE SHA; its values source is an explicitly supplied full implementation SHA.
+Application after committing implementation. Its chart and values sources use
+the same explicitly supplied full delivery SHA: Argo CD 3.6.7 [rejects different
+revisions of the same repository](https://github.com/argoproj/argo-cd/blob/v3.6.7/reposerver/repository/repository.go#L850-L852)
+for a chart and its `$values`. The chart,
+including its vendored dependency, must be byte-identical to the approved SRE
+candidate; the approved descriptor and candidate SHA remain the approval basis.
 Ordered values are runtime, selection, generated images exactly once. There is
 no automated sync, prune or self-heal. No SHA is written into its own commit.
 The Application explicitly pins approved Helm kubeVersion/API capabilities;
 parity additionally renders proposed GKE 1.37 capabilities and requires equality.
-Materialization fails if committed tooling, generated images or approved inputs
-do not match. Output belongs in ignored scratch, not in active references.
+Materialization fails if committed tooling, chart/dependency bytes, generated
+images or approved inputs do not match. Output belongs in ignored scratch,
+not in active references.
+The supplied delivery SHA is distinct from the approved candidate SHA: it must
+contain this tooling and byte-identical approved chart/runtime/image inputs.
+Create the final artifact after committing, with that full SHA explicitly passed.
+After merging the delivery PR, materialize again using its actual merge SHA.
+Observed approval is GitOps-review-only and grants no deployment authorization.
 
 `parity` compares all normalized rendered resources against Container's approved
 Helm 3 render. The actual native Helm 4.3.3 binary uses Argo CD 3.6.7 template
 flags, not a substitute renderer. See Argo's [tool pin](https://github.com/argoproj/argo-cd/blob/v3.6.7/hack/tool-versions.sh)
 and [Helm invocation](https://github.com/argoproj/argo-cd/blob/v3.6.7/util/helm/cmd.go).
-This proves offline native-binary parity, not a running repo-server or Kubernetes
-integration. A missing or different renderer is a blocker; no fallback exists.
+Parity reads the actual chart bytes at the delivery SHA and compares them with
+the approved chart before rendering. This proves offline native-binary parity,
+not a running repo-server or Kubernetes integration. A missing or different
+renderer is a blocker; no fallback exists.
 
 ## Terraform and private inputs
 
@@ -159,7 +182,7 @@ terraform -chdir=terraform/dev-runtime validate
 python delivery/trail-supply-dev/tool.py render-platform --helm4 <helm4> --output .private/platform-render
 python delivery/trail-supply-dev/checks.py --platform .private/platform-render
 python delivery/trail-supply-dev/tests.py --container-repository <pinned-container> --helm4 <helm4> --report .private/tests.json
-python -I -B -m container_platform.handoff verify --descriptor <pinned-container>/docs/evidence/issue-21/approved-sre-f7cc97a/descriptor.json --container-repository <pinned-container> --sre-repository . --output .private/approved-verify
+python -I -B -m container_platform.handoff verify --descriptor <pinned-container>/docs/evidence/issue-21/approved-sre-81240e8/descriptor.json --container-repository <pinned-container> --sre-repository . --output .private/approved-verify
 # After implementation commit; supply the actual full SHA explicitly:
 python delivery/trail-supply-dev/tool.py materialize --revision <full-implementation-sha> --container-repository <pinned-container> --output .private/final-delivery
 python delivery/trail-supply-dev/tool.py parity --revision <full-implementation-sha> --container-repository <pinned-container> --helm4 <helm4> --output .private/final-delivery

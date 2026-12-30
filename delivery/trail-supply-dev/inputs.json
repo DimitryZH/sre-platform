@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "containerRevision": "4d916edd22f4e806b76ce77bc128c86dccf2cd6e",
-  "sreCandidateRevision": "f7cc97ae2b5d91ea7f3035e58d83eb0f66fcfda4",
-  "approvedDescriptor": "docs/evidence/issue-21/approved-sre-f7cc97a/descriptor.json",
-  "approvedDescriptorSha256": "2a28525df358f340502263fcf1457cd1a7f5456fce82ffc5502dcd55ee7ce4f1",
+  "containerRevision": "0621983401fcc0e29561f1745962a3d4b13e15ce",
+  "sreCandidateRevision": "81240e8262f25d66bd2d69c18e5bf8b37987bd5d",
+  "approvedDescriptor": "docs/evidence/issue-21/approved-sre-81240e8/descriptor.json",
+  "approvedDescriptorSha256": "c811b6318acd4b20b9a0116e2f9eb837a2c701dcb5f2e30d6c11065c09cd31df",
   "nativeHelmVersion": "v4.3.3",
   "verifierHelmVersion": "v3.17.3",
   "terraformVersion": "1.17.3",

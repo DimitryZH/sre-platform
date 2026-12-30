@@ -13,6 +13,7 @@ from unittest.mock import patch
 import yaml
 import checks
 import tool
+from container_platform.validation import Failure
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--container-repository", required=True)
@@ -120,7 +121,7 @@ class Delivery(unittest.TestCase):
         def git(*argv):
             return subprocess.check_output(["git", "-C", str(cls.repository), *argv], env=cls.env, stderr=subprocess.DEVNULL)
         subprocess.run(["git", "clone", "--local", "--shared", "--quiet", tool.ROOT.as_posix(), cls.repository.as_posix()], env=cls.env, check=True)
-        shutil.copytree(tool.BUNDLE, cls.repository / tool.PREFIX, ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(tool.BUNDLE, cls.repository / tool.PREFIX, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
         git("config", "user.name", "Offline regression")
         git("config", "user.email", "offline@example.invalid")
         git("add", "--", tool.PREFIX)
@@ -146,11 +147,43 @@ class Delivery(unittest.TestCase):
         report = tool.parity(self.repository, CONTAINER, self.revision, self.output, HELM4)
         self.assertEqual("offline_native_helm_parity", report["result"])
         self.assertEqual(33, report["resources"])
+        app = json.loads((self.output / "application.json").read_bytes())
+        self.assertEqual([self.revision, self.revision], [s["targetRevision"] for s in app["spec"]["sources"]])
+        self.assertTrue(report["approvedChartBytesEqual"])
         self.__class__.parity_report = report
+
+    def test_pin_lock_mismatch_is_rejected(self):
+        with patch("tool.CONTAINER", "0" * 40), self.assertRaisesRegex(ValueError, "pins disagree"):
+            tool.approved_context(CONTAINER, self.repository)
+
+    def test_approval_snapshot_hash_is_enforced(self):
+        descriptor = self.context[0]
+        reference = descriptor["approval"]
+        read = tool.read_git
+
+        def changed_snapshot(repository, revision, path):
+            raw = read(repository, revision, path)
+            return raw + b"\n" if (revision, path) == (reference["revision"], reference["path"]) else raw
+
+        with patch("tool.read_git", side_effect=changed_snapshot), self.assertRaisesRegex(Failure, "Approval snapshot bytes differ"):
+            tool.approved_context(CONTAINER, self.repository)
+
+    def test_changed_delivery_chart_is_rejected(self):
+        descriptor, images, inputs, runtime = self.context
+        with tempfile.TemporaryDirectory(dir=self.temp.name) as directory:
+            repository = Path(directory) / "repository"
+            subprocess.run(["git", "clone", "--local", "--shared", "--quiet", str(self.repository), str(repository)], env=self.env, check=True)
+            path = repository / descriptor["sre"]["chart"] / "Chart.yaml"
+            path.write_bytes(path.read_bytes() + b"\n# unapproved change\n")
+            subprocess.run(["git", "-C", str(repository), "add", str(path)], env=self.env, check=True)
+            subprocess.run(["git", "-C", str(repository), "-c", "user.name=Offline regression", "-c", "user.email=offline@example.invalid", "commit", "-qm", "test: alter chart bytes in isolated fixture"], env=self.env, check=True)
+            revision = subprocess.check_output(["git", "-C", str(repository), "rev-parse", "HEAD"], env=self.env).decode().strip()
+            with self.assertRaisesRegex(ValueError, "approved chart/dependency bytes"):
+                tool.delivery_chart_inputs(repository, revision, descriptor, inputs)
 
     def test_application_negative_inputs(self):
         # Cache already-validated immutable inputs, not a fake chart/approval.
-        for key in ("moving", "path", "namespace", "automated", "inline", "duplicate", "order"):
+        for key in ("moving", "split-revision", "path", "namespace", "automated", "inline", "duplicate", "order"):
             with tempfile.TemporaryDirectory(dir=self.temp.name) as directory:
                 destination = Path(directory) / "artifact"
                 shutil.copytree(self.output, destination)
@@ -159,6 +192,8 @@ class Delivery(unittest.TestCase):
                 spec = app["spec"]
                 if key == "moving":
                     spec["sources"][1]["targetRevision"] = "main"
+                elif key == "split-revision":
+                    spec["sources"][0]["targetRevision"] = tool.CANDIDATE
                 elif key == "path":
                     spec["sources"][0]["path"] = "charts/platform"
                 elif key == "namespace":

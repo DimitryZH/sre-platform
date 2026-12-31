@@ -122,6 +122,25 @@ copy-util init container is covered by init maximum accounting.
 
 Chart-wide cluster RBAC is disabled. `rbac.yaml` supplies scoped application writes,
 namespaced Rollouts and Operator writes, plus read-only discovery ClusterRoles.
+Rollouts can `get` only `argo-rollouts-config` and `get/update` only the
+`argo-rollouts-controller-lock` Lease in `argo-rollouts`. Lease `create` is
+namespace-scoped: Kubernetes cannot restrict create by `resourceNames`, so the
+controller can create other Lease names there. No Lease patch/delete/list/watch
+is added. Monitoring Operator can `update` only the four added status subresources
+(`servicemonitors`, `podmonitors`, `probes`, `prometheusrules`) in `monitoring`;
+existing parent-resource permissions remain unchanged.
+
+Argo CD 3.6.7 cache discovery uses the REST host, which can differ from the
+registered cluster DNS address. The [upstream filter](https://github.com/argoproj/argo-cd/blob/v3.6.7/util/settings/resources_filter.go)
+allows resources when no inclusion matches the cluster. `clusters: ['*']` makes
+the existing six-kind allowlist apply across address aliases; it adds no RBAC.
+This filter applies to every cluster registered with this dedicated Argo instance;
+new registrations need review. Registration namespace scope and RBAC remain
+separate boundaries. Jobs, Secrets, ServiceAccounts and cluster objects remain
+outside this cache allowlist; the namespace's default ServiceAccount is not an
+application-managed object. A full Helm reconciliation also changes `checksum/cm`
+on controller/repo-server/server Pod templates and can restart them; this PR
+performs no reconciliation or runtime action.
 No wildcard custom permissions or cluster-wide Secret reads are granted.
 `cluster-registration.yaml` uses the in-cluster service account and restricts
 Argo cache to `online-shop-dev`; it contains no bearer token. AppProject denies
@@ -181,6 +200,7 @@ terraform -chdir=terraform/dev-runtime init -backend=false -input=false
 terraform -chdir=terraform/dev-runtime validate
 python delivery/trail-supply-dev/tool.py render-platform --helm4 <helm4> --output .private/platform-render
 python delivery/trail-supply-dev/checks.py --platform .private/platform-render
+python delivery/trail-supply-dev/tests_controller_policy.py --rendered-platform .private/platform-render
 python delivery/trail-supply-dev/tests.py --container-repository <pinned-container> --helm4 <helm4> --report .private/tests.json
 python -I -B -m container_platform.handoff verify --descriptor <pinned-container>/docs/evidence/issue-21/approved-sre-81240e8/descriptor.json --container-repository <pinned-container> --sre-repository . --output .private/approved-verify
 # After implementation commit; supply the actual full SHA explicitly:

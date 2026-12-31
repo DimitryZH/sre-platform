@@ -190,6 +190,29 @@ rules:
   resourceNames:
   - argo-rollouts-notification-secret
   - argo-rollouts-notification-configmap
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+  resourceNames:
+  - argo-rollouts-config
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - get
+  - update
+  resourceNames:
+  - argo-rollouts-controller-lock
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - create
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -368,6 +391,15 @@ rules:
   verbs:
   - create
   - patch
+- apiGroups:
+  - monitoring.coreos.com
+  resources:
+  - servicemonitors/status
+  - podmonitors/status
+  - probes/status
+  - prometheusrules/status
+  verbs:
+  - update
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding

@@ -70,9 +70,22 @@ createAggregateRoles: false
 configs:
   cm:
     application.resourceTrackingMethod: annotation
-    resource.inclusions: "- apiGroups:\n  - ''\n  - apps\n  - argoproj.io\n  clusters:\n\
-      \  - https://kubernetes.default.svc\n  kinds:\n  - Deployment\n  - ReplicaSet\n\
-      \  - Pod\n  - Service\n  - ConfigMap\n  - Rollout\n"
+    # Cache filters receive the REST host (in-cluster IP), not the registration DNS.
+    # Cover aliases; namespace scope remains enforced by the cluster registration/RBAC.
+    resource.inclusions: |
+      - apiGroups:
+        - ''
+        - apps
+        - argoproj.io
+        clusters:
+        - '*'
+        kinds:
+        - Deployment
+        - ReplicaSet
+        - Pod
+        - Service
+        - ConfigMap
+        - Rollout
   rbac:
     policy.default: role:readonly
 global:

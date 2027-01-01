@@ -134,7 +134,7 @@ tests:
   - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
     values: 0+1x20
   - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
-    values: 0+10x20
+    values: 0+1x20
   - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
     values: 0+1x20
   promql_expr_test:
@@ -171,11 +171,11 @@ tests:
   - series: up{job="trail-supply-http"}
     values: 1+0x20
   - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
-    values: 0+10x20
+    values: 0+100x20
   - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
-    values: 0+10x20
+    values: 0+100x20
   - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
-    values: 0+10x20
+    values: 0+100x20
   promql_expr_test:
   - expr: trail_http:sample_valid_5m
     eval_time: 2m
@@ -190,7 +190,7 @@ tests:
   - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
     values: 0+10x5 0+10x14
   - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
-    values: 0+10x20
+    values: 0+10x5 0+10x14
   - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
     values: 0+10x5 0+10x14
   promql_expr_test:

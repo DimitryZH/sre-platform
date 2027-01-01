@@ -1,0 +1,62 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: trail-supply-http
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: trail-supply.http
+      interval: 30s
+      rules:
+        - record: trail_http:requests_5m
+          expr: sum(increase(traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev"}[5m]))
+          labels: &scope
+            application: trail-supply
+            environment: dev
+            cohort: all
+        - record: trail_http:errors_5m
+          # Fill a missing 5xx series only from an existing denominator, never vector(0).
+          expr: |
+            sum(increase(traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code=~"5.."}[5m]))
+            or on() (sum(increase(traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev"}[5m])) * 0)
+          labels: *scope
+        - record: trail_http:error_ratio_5m
+          expr: |
+            (trail_http:errors_5m / trail_http:requests_5m)
+            and on(application,environment,cohort) (trail_http:requests_5m > 0)
+          labels: *scope
+        - record: trail_http:latency_good_ratio_5m
+          expr: |
+            (sum(increase(traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}[5m]))
+            / sum(increase(traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}[5m])))
+            and on() (sum(increase(traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}[5m])) > 0)
+          labels: *scope
+        - record: trail_http:availability_burn_5m
+          # Proposed availability objective 99.9%; not a 30-day compliance claim.
+          expr: trail_http:error_ratio_5m / 0.001
+          labels: *scope
+        - record: trail_http:latency_burn_5m
+          # Proposed objective: 99% of eligible HTTP responses <= 500ms.
+          expr: (1 - trail_http:latency_good_ratio_5m) / 0.01
+          labels: *scope
+        - record: trail_http:sample_valid_5m
+          # Zero or absent = unusable evidence, not a success signal.
+          expr: |
+            (trail_http:requests_5m >= bool 100)
+            * (trail_http:error_ratio_5m >= bool 0)
+            * (trail_http:error_ratio_5m <= bool 1)
+            * (trail_http:latency_good_ratio_5m >= bool 0)
+            * (trail_http:latency_good_ratio_5m <= bool 1)
+            * on() group_left() (min(up{job="trail-supply-http"}) == bool 1)
+            * on() group_left() (count(up{job="trail-supply-http"}) == bool 1)
+            * on() group_left() (min(count_over_time(up{job="trail-supply-http"}[5m])) >= bool 9)
+            * on() group_left() ((time() - max(timestamp(up{job="trail-supply-http"}))) < bool 75)
+            * on() group_left() ((time() - min(timestamp(traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev"}))) < bool 75)
+            * on() group_left() ((time() - min(timestamp(traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}))) < bool 75)
+            * on() group_left() ((time() - min(timestamp(traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}))) < bool 75)
+            * on() group_left() (min(count_over_time(traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev"}[5m])) >= bool 9)
+            * on() group_left() (min(count_over_time(traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}[5m])) >= bool 9)
+            * on() group_left() (min(count_over_time(traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}[5m])) >= bool 9)
+          labels: *scope

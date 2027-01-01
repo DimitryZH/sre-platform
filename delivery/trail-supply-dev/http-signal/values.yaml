@@ -1,0 +1,97 @@
+fullnameOverride: trail-http
+deployment:
+  replicas: 1
+  terminationGracePeriodSeconds: 30
+updateStrategy:
+  type: Recreate
+  rollingUpdate: null
+service:
+  spec:
+    type: ClusterIP
+ports:
+  traefik:
+    port: 9000
+    expose:
+      default: false
+  web:
+    port: 8000
+    exposedPort: 80
+    expose:
+      default: true
+  websecure:
+    enabled: false
+  metrics:
+    port: 9100
+    expose:
+      default: false
+ingressClass:
+  enabled: false
+providers:
+  kubernetesCRD:
+    enabled: true
+    namespaces: [online-shop-dev]
+    ingressClass: trail-supply-http
+    labelSelector: app.kubernetes.io/part-of=trail-supply-http
+    allowCrossNamespace: false
+    allowExternalNameServices: false
+    allowEmptyServices: true
+    crossProviderNamespaces: ['']
+    defaultTLSResourcesNamespace: online-shop-dev
+    safeNaming: true
+  kubernetesIngress:
+    enabled: false
+  kubernetesGateway:
+    enabled: false
+rbac:
+  enabled: false
+  namespaced: true
+serviceAccount:
+  name: trail-http
+api:
+  dashboard: false
+  insecure: false
+  debug: false
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+nodeSelector:
+  kubernetes.io/os: linux
+  kubernetes.io/arch: amd64
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: [ALL]
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  seccompProfile:
+    type: RuntimeDefault
+metrics:
+  addInternals: false
+  prometheus:
+    entryPoint: metrics
+    addEntryPointsLabels: true
+    addRoutersLabels: false
+    addServicesLabels: true
+    buckets: '0.1,0.3,0.5,1,2.5,5'
+    service:
+      enabled: true
+      labels:
+        signal: trail-supply-http
+    serviceMonitor:
+      enabled: false
+log:
+  level: ERROR
+accessLog:
+  enabled: false
+additionalArguments:
+  - --ping.entrypoint=traefik

@@ -1,0 +1,313 @@
+rule_files:
+- prometheus-rules.yaml
+evaluation_interval: 30s
+tests:
+- name: healthy-no-5xx-series
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 1+0x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+10x20
+  promql_expr_test:
+  - expr: trail_http:requests_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:requests_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 100
+  - expr: trail_http:error_ratio_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:error_ratio_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 0
+  - expr: trail_http:availability_burn_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:availability_burn_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 0
+  - expr: trail_http:latency_good_ratio_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:latency_good_ratio_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 1
+  - expr: trail_http:sample_valid_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:sample_valid_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 1
+- name: errors-consume-budget
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 1+0x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+9x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+9x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="500"}
+    values: 0+1x20
+  promql_expr_test:
+  - expr: trail_http:requests_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:requests_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 100
+  - expr: trail_http:error_ratio_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:error_ratio_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 0.1
+  - expr: trail_http:availability_burn_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:availability_burn_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 100
+- name: slow-responses
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 1+0x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
+    values: 0+9x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+10x20
+  promql_expr_test:
+  - expr: trail_http:latency_good_ratio_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:latency_good_ratio_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 0.9
+  - expr: trail_http:latency_burn_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:latency_burn_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 10
+- name: no-traffic-not-a-pass
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 1+0x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+0x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
+    values: 0+0x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+0x20
+  promql_expr_test:
+  - expr: trail_http:requests_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:requests_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 0
+  - expr: trail_http:error_ratio_5m
+    eval_time: 5m
+    exp_samples: []
+  - expr: trail_http:latency_good_ratio_5m
+    eval_time: 5m
+    exp_samples: []
+  - expr: trail_http:sample_valid_5m
+    eval_time: 5m
+    exp_samples: []
+- name: missing-target-and-data
+  interval: 30s
+  input_series: []
+  promql_expr_test:
+  - expr: trail_http:error_ratio_5m
+    eval_time: 5m
+    exp_samples: []
+  - expr: trail_http:sample_valid_5m
+    eval_time: 5m
+    exp_samples: []
+- name: low-sample
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 1+0x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+1x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+1x20
+  promql_expr_test:
+  - expr: trail_http:requests_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:requests_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 10
+  - expr: trail_http:sample_valid_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:sample_valid_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 0
+- name: scrape-down
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 0+0x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+10x20
+  promql_expr_test:
+  - expr: trail_http:sample_valid_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:sample_valid_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 0
+- name: warmup-insufficient-history
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 1+0x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+10x20
+  promql_expr_test:
+  - expr: trail_http:sample_valid_5m
+    eval_time: 2m
+    exp_samples:
+    - labels: trail_http:sample_valid_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 0
+- name: counter-reset-safe
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 1+0x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+10x5 0+10x14
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+10x5 0+10x14
+  promql_expr_test:
+  - expr: trail_http:requests_5m > bool 0
+    eval_time: 5m
+    exp_samples:
+    - labels: '{application="trail-supply",environment="dev",cohort="all"}'
+      value: 1
+  - expr: trail_http:sample_valid_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:sample_valid_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 0
+- name: stale-target-not-a-pass
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 1+0x10 stale _x10
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+10x20
+  promql_expr_test:
+  - expr: trail_http:sample_valid_5m
+    eval_time: 7m
+    exp_samples: []
+- name: stale-business-series-not-a-pass
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 1+0x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+10x10 stale _x10
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+10x10 stale _x10
+  promql_expr_test:
+  - expr: trail_http:sample_valid_5m
+    eval_time: 7m
+    exp_samples: []
+- name: duplicate-scrape-not-a-pass
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 1+0x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+10x20
+  - series: up{job="trail-supply-http",instance="extra"}
+    values: 1+0x20
+  promql_expr_test:
+  - expr: trail_http:sample_valid_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:sample_valid_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 0
+- name: probe-and-other-application-excluded
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 1+0x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+10x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="traefik",application="trail-supply",environment="dev",code="500"}
+    values: 0+100x20
+  - series: traefik_entrypoint_requests_total{job="other",entrypoint="web",application="other",environment="dev",code="500"}
+    values: 0+100x20
+  promql_expr_test:
+  - expr: trail_http:requests_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:requests_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 100
+  - expr: trail_http:error_ratio_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:error_ratio_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 0
+- name: missing-latency-bucket
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 1+0x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+10x20
+  promql_expr_test:
+  - expr: trail_http:sample_valid_5m
+    eval_time: 5m
+    exp_samples: []
+- name: NaN-latency-bucket
+  interval: 30s
+  input_series:
+  - series: up{job="trail-supply-http"}
+    values: 1+0x20
+  - series: traefik_entrypoint_requests_total{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",code="200"}
+    values: 0+10x20
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="0.5"}
+    values: NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN
+      NaN NaN NaN
+  - series: traefik_entrypoint_request_duration_seconds_bucket{job="trail-supply-http",entrypoint="web",application="trail-supply",environment="dev",le="+Inf"}
+    values: 0+10x20
+  promql_expr_test:
+  - expr: trail_http:sample_valid_5m
+    eval_time: 5m
+    exp_samples:
+    - labels: trail_http:sample_valid_5m{application="trail-supply",environment="dev",cohort="all"}
+      value: 0
+fuzzy_compare: true

@@ -1,0 +1,55 @@
+apiVersion: v2
+name: platform
+description: Additive Trail Supply SLO candidate; new approval binding required
+type: application
+version: 0.3.0
+appVersion: v1.0.0
+dependencies:
+- name: online-shop-service
+  alias: frontend
+  version: 0.1.0
+  repository: file://../online-shop-service
+- name: online-shop-service
+  alias: cart
+  version: 0.1.0
+  repository: file://../online-shop-service
+- name: online-shop-service
+  alias: checkout
+  version: 0.1.0
+  repository: file://../online-shop-service
+- name: online-shop-service
+  alias: payment
+  version: 0.1.0
+  repository: file://../online-shop-service
+- name: online-shop-service
+  alias: adservice
+  version: 0.1.0
+  repository: file://../online-shop-service
+- name: online-shop-service
+  alias: currencyservice
+  version: 0.1.0
+  repository: file://../online-shop-service
+- name: online-shop-service
+  alias: emailservice
+  version: 0.1.0
+  repository: file://../online-shop-service
+- name: online-shop-service
+  alias: loadgenerator
+  version: 0.1.0
+  repository: file://../online-shop-service
+- name: online-shop-service
+  alias: productcatalogservice
+  version: 0.1.0
+  repository: file://../online-shop-service
+- name: online-shop-service
+  alias: recommendationservice
+  version: 0.1.0
+  repository: file://../online-shop-service
+- name: online-shop-service
+  alias: redis
+  version: 0.1.0
+  repository: file://../online-shop-service
+- name: online-shop-service
+  alias: shippingservice
+  version: 0.1.0
+  repository: file://../online-shop-service

@@ -1,0 +1,15 @@
+configs:
+  cm:
+    resource.inclusions: |
+      - apiGroups: ['', apps, argoproj.io, traefik.io]
+        clusters: ['*']
+        kinds:
+          - Deployment
+          - ReplicaSet
+          - Pod
+          - Service
+          - ConfigMap
+          - Rollout
+          - AnalysisTemplate
+          - AnalysisRun
+          - TraefikService

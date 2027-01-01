@@ -1,0 +1,19 @@
+apiVersion: traefik.io/v1alpha1
+kind: TraefikService
+metadata:
+  name: trail-supply-weighted
+  labels:
+    app.kubernetes.io/part-of: trail-supply-http
+  annotations:
+    argocd.argoproj.io/sync-wave: '-1'
+spec:
+  weighted:
+    services:
+      - name: frontend
+        port: 80
+        weight: 100
+        nativeLB: false
+      - name: frontend-canary
+        port: 80
+        weight: 0
+        nativeLB: false

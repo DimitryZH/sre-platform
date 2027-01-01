@@ -1,0 +1,92 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: trail-supply-slo
+  annotations:
+    argocd.argoproj.io/sync-wave: '-1'
+spec:
+  args:
+  - name: canary-hash
+  - name: stable-hash
+  metrics:
+  - name: canary-availability
+    initialDelay: 6m
+    interval: 30s
+    count: 10
+    inconclusiveLimit: 9
+    failureLimit: 0
+    consecutiveSuccessLimit: 3
+    consecutiveErrorLimit: 0
+    successCondition: '"{{`{{args.canary-hash}}`}}" != "{{`{{args.stable-hash}}`}}" && len(result) == 1 && result[0] == 1'
+    failureCondition: '"{{`{{args.canary-hash}}`}}" == "{{`{{args.stable-hash}}`}}" || (len(result) == 1 && result[0] == 0)'
+    provider:
+      prometheus:
+        address: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+        query: ((trail_delivery:error_ratio_5m{cohort="canary"} <= bool 0.001) and on(cohort) (trail_delivery:sample_valid_5m{cohort="canary"}
+          == 1)) or on() vector(-1)
+  - name: canary-latency
+    initialDelay: 6m
+    interval: 30s
+    count: 10
+    inconclusiveLimit: 9
+    failureLimit: 0
+    consecutiveSuccessLimit: 3
+    consecutiveErrorLimit: 0
+    successCondition: '"{{`{{args.canary-hash}}`}}" != "{{`{{args.stable-hash}}`}}" && len(result) == 1 && result[0] == 1'
+    failureCondition: '"{{`{{args.canary-hash}}`}}" == "{{`{{args.stable-hash}}`}}" || (len(result) == 1 && result[0] == 0)'
+    provider:
+      prometheus:
+        address: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+        query: ((trail_delivery:latency_good_ratio_5m{cohort="canary"} >= bool 0.99) and on(cohort) (trail_delivery:sample_valid_5m{cohort="canary"}
+          == 1)) or on() vector(-1)
+  - name: stable-health
+    initialDelay: 6m
+    interval: 30s
+    count: 10
+    inconclusiveLimit: 9
+    failureLimit: 0
+    consecutiveSuccessLimit: 3
+    consecutiveErrorLimit: 0
+    successCondition: '"{{`{{args.canary-hash}}`}}" != "{{`{{args.stable-hash}}`}}" && len(result) == 1 && result[0] == 1'
+    failureCondition: '"{{`{{args.canary-hash}}`}}" == "{{`{{args.stable-hash}}`}}" || (len(result) == 1 && result[0] == 0)'
+    provider:
+      prometheus:
+        address: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+        query: (((trail_delivery:error_ratio_5m{cohort="stable"} <= bool 0.001) * (trail_delivery:latency_good_ratio_5m{cohort="stable"}
+          >= bool 0.99)) and on(cohort) (trail_delivery:sample_valid_5m{cohort="stable"} == 1)) or on() vector(-1)
+  - name: service-slo
+    initialDelay: 6m
+    interval: 30s
+    count: 10
+    inconclusiveLimit: 9
+    failureLimit: 0
+    consecutiveSuccessLimit: 3
+    consecutiveErrorLimit: 0
+    successCondition: '"{{`{{args.canary-hash}}`}}" != "{{`{{args.stable-hash}}`}}" && len(result) == 1 && result[0] == 1'
+    failureCondition: '"{{`{{args.canary-hash}}`}}" == "{{`{{args.stable-hash}}`}}" || (len(result) == 1 && result[0] == 0)'
+    provider:
+      prometheus:
+        address: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+        query: (((trail_http:error_ratio_5m <= bool 0.001) * (trail_http:latency_good_ratio_5m >= bool 0.99)) and on(application,environment,cohort)
+          (trail_http:sample_valid_5m == 1)) or on() vector(-1)
+  - name: revision-readiness
+    initialDelay: 6m
+    interval: 30s
+    count: 10
+    inconclusiveLimit: 9
+    failureLimit: 0
+    consecutiveSuccessLimit: 3
+    consecutiveErrorLimit: 0
+    successCondition: '"{{`{{args.canary-hash}}`}}" != "{{`{{args.stable-hash}}`}}" && len(result) == 1 && result[0] == 1'
+    failureCondition: '"{{`{{args.canary-hash}}`}}" == "{{`{{args.stable-hash}}`}}" || (len(result) == 1 && result[0] == 0)'
+    provider:
+      prometheus:
+        address: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+        query: ((sum(kube_pod_status_ready{namespace="online-shop-dev",condition="true"} * on(namespace,pod) group_left()
+          kube_pod_labels{namespace="online-shop-dev",label_app_kubernetes_io_name="frontend",label_rollouts_pod_template_hash="{{`{{args.canary-hash}}`}}"})
+          == bool 1) * on() ((time() - min(timestamp(kube_pod_labels{namespace="online-shop-dev",label_app_kubernetes_io_name="frontend",label_rollouts_pod_template_hash="{{`{{args.canary-hash}}`}}"})))
+          < bool 75) * on() (sum(kube_pod_status_ready{namespace="online-shop-dev",condition="true"} * on(namespace,pod) group_left()
+          kube_pod_labels{namespace="online-shop-dev",label_app_kubernetes_io_name="frontend",label_rollouts_pod_template_hash="{{`{{args.stable-hash}}`}}"})
+          == bool 1) * on() ((time() - min(timestamp(kube_pod_labels{namespace="online-shop-dev",label_app_kubernetes_io_name="frontend",label_rollouts_pod_template_hash="{{`{{args.stable-hash}}`}}"})))
+          < bool 75) * on() (min(up{namespace="monitoring",service="kube-prometheus-stack-kube-state-metrics"}) == bool 1))
+          or on() vector(-1)

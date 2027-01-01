@@ -305,3 +305,10 @@ project/cluster. Do not embed or publish credentials. Bootstrap chart installs
 include their pinned CRDs; inspect Helm install output and subsequent generated
 resources before proceeding. Prometheus PVC/CSI reclaim and remaining disks must
 be confirmed during cleanup rather than assumed from a successful destroy exit.
+
+## SLO delivery preparation
+
+The additive [SLO delivery candidate](slo-delivery/README.md) prepares Traefik
+10/50 weighted routing and fail-closed canary analysis. It remains blocked on
+the Container path contract and a new SRE approval binding; the approved
+materializer and existing application inputs are unchanged.

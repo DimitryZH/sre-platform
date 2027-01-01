@@ -1,0 +1,54 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: trail-supply-slo-routing
+  namespace: online-shop-dev
+rules:
+  - apiGroups: [traefik.io]
+    resources: [traefikservices]
+    resourceNames: [trail-supply-weighted]
+    verbs: [get, update]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: trail-supply-slo-routing
+  namespace: online-shop-dev
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: trail-supply-slo-routing
+subjects:
+  - kind: ServiceAccount
+    name: trail-supply-rollouts
+    namespace: argo-rollouts
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: trail-supply-slo-argocd
+  namespace: online-shop-dev
+rules:
+  - apiGroups: [argoproj.io]
+    resources: [analysistemplates]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [argoproj.io]
+    resources: [analysisruns]
+    verbs: [get, list, watch]
+  - apiGroups: [traefik.io]
+    resources: [traefikservices]
+    verbs: [get, list, watch, create, update, patch, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: trail-supply-slo-argocd
+  namespace: online-shop-dev
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: trail-supply-slo-argocd
+subjects:
+  - kind: ServiceAccount
+    name: trail-supply-argocd-controller
+    namespace: argocd

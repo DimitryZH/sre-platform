@@ -1,0 +1,60 @@
+{{- if .Values.rollouts.enabled }}
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: frontend
+spec:
+  replicas: {{ .Values.frontend.replicaCount }}
+  revisionHistoryLimit: 3
+  progressDeadlineSeconds: 1800
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: frontend
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: frontend
+        app.kubernetes.io/part-of: online-shop
+    spec:
+{{ include "trail.podSpec" (dict "Values" .Values.frontend) | indent 6 }}
+  strategy:
+    canary:
+      stableService: frontend
+      canaryService: frontend-canary
+      maxSurge: 1
+      maxUnavailable: 0
+      dynamicStableScale: false
+      abortScaleDownDelaySeconds: 30
+      scaleDownDelaySeconds: 30
+      trafficRouting:
+        traefik:
+          weightedTraefikServiceName: trail-supply-weighted
+      steps:
+        - setCanaryScale:
+            replicas: 1
+        - setWeight: 10
+        - analysis:
+            templates:
+              - templateName: trail-supply-slo
+            args:
+              - name: canary-hash
+                valueFrom:
+                  podTemplateHashValue: Latest
+              - name: stable-hash
+                valueFrom:
+                  podTemplateHashValue: Stable
+        - setWeight: 50
+        - analysis:
+            templates:
+              - templateName: trail-supply-slo
+            args:
+              - name: canary-hash
+                valueFrom:
+                  podTemplateHashValue: Latest
+              - name: stable-hash
+                valueFrom:
+                  podTemplateHashValue: Stable
+        # Owner checkpoint; never promote --full past analysis.
+        - pause: {}
+        - setWeight: 100
+{{- end }}

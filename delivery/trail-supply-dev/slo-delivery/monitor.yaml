@@ -1,0 +1,47 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: trail-supply-http
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  jobLabel: signal
+  namespaceSelector:
+    matchNames:
+    - trail-supply-edge
+  selector:
+    matchLabels:
+      signal: trail-supply-http
+  endpoints:
+  - port: metrics
+    path: /metrics
+    interval: 30s
+    scrapeTimeout: 10s
+    honorLabels: false
+    metricRelabelings:
+    - action: keep
+      sourceLabels:
+      - __name__
+      regex: traefik_entrypoint_requests_total|traefik_entrypoint_request_duration_seconds_(bucket|count|sum)|traefik_service_requests_total|traefik_service_request_duration_seconds_(bucket|count|sum)
+    - action: keep
+      sourceLabels:
+      - __name__
+      - entrypoint
+      - exported_service
+      separator: ;
+      regex: traefik_entrypoint_.*;web;|traefik_service_.*;;online-shop-dev_trail-supply-weighted_wrr_[01]_online-shop-dev_frontend(-canary)?_80@kubernetescrd
+    - sourceLabels:
+      - exported_service
+      regex: online-shop-dev_trail-supply-weighted_wrr_0_online-shop-dev_frontend_80@kubernetescrd
+      targetLabel: cohort
+      replacement: stable
+    - sourceLabels:
+      - exported_service
+      regex: online-shop-dev_trail-supply-weighted_wrr_1_online-shop-dev_frontend-canary_80@kubernetescrd
+      targetLabel: cohort
+      replacement: canary
+    - targetLabel: application
+      replacement: trail-supply
+    - targetLabel: environment
+      replacement: dev

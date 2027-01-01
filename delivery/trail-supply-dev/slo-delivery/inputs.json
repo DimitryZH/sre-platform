@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "baseSreCandidate": "81240e8262f25d66bd2d69c18e5bf8b37987bd5d",
+  "containerRevision": "0621983401fcc0e29561f1745962a3d4b13e15ce",
+  "chart": "preparation/trail-supply-slo/charts/platform",
+  "candidateApplication": "preparation/trail-supply-slo/application.yaml",
+  "orderedValues": [
+    "preparation/trail-supply/values/runtime.yaml",
+    "preparation/trail-supply/values/selection.yaml"
+  ],
+  "generatedImages": "delivery/trail-supply-dev/generated/image-values.json",
+  "helm3": "v3.17.3",
+  "helm4": "v4.3.3",
+  "resources": 35,
+  "dataWindow": "5m",
+  "initialDelay": "6m",
+  "minRequestsPerCohort": 100,
+  "approval": "new SRE binding required; historical approval not transferred"
+}

@@ -30,15 +30,24 @@ separate stable/canary availability (99.9%) and latency (99% within 500ms).
 Each cohort needs >=100 requests/5m, nine samples, one healthy scrape target,
 fresh observations (<75s) and finite, bounded ratios. Missing/zero traffic,
 insufficient samples and stale scrapes cannot qualify. Burn records use budgets
-0.001 and 0.01; existing service burn alerts remain the alerting layer. These
-short dev windows do not establish a 30-day SLO or notification delivery.
+0.001 and 0.01. These are recording rules only: this bundle installs no burn-rate
+alerts or notification routing. Alerting remains a separate gap and must not be
+inferred from recorded burn ratios. These short dev windows do not establish a
+30-day SLO or notification delivery.
 
 Each gate evaluates canary availability, canary latency, stable health, overall
 service SLO and distinct revision readiness. A diluted healthy global ratio
 cannot override a failed canary. Score 1 is healthy, 0 is known bad, -1 is unknown.
-Three consecutive successes are required; any known failure aborts, provider
-errors cannot promote, and ten inconclusive measurements pause delivery. Empty
-vectors/NaN do not pass. Do not manually promote an Inconclusive/Error run.
+Every metric explicitly sets count=10 and inconclusiveLimit=9: the first nine
+unknown measurements may continue, while the tenth unknown ends Inconclusive
+and pauses delivery. Unknown resets the consecutive-success streak. Recovery
+within the same ten-measurement budget can qualify only after three consecutive
+successes (including seven unknown followed by three successes). Reaching count
+ten without that streak is Inconclusive, even with fewer than ten unknowns.
+Any known bad result fails immediately (failureLimit=0), and the first provider
+error ends Error (consecutiveErrorLimit=0); neither can promote. Empty vectors/
+NaN do not pass. No measurement is retried after a terminal result. Do not
+manually promote an Inconclusive/Error run.
 
 Leaf metrics identify service cohorts, not Pod revisions. Six minutes of initial
 delay flushes the preceding five-minute cohort history after each weight change.
@@ -88,8 +97,18 @@ After committing, pass the full commit SHA explicitly to materialize both Argo
 sources at the same revision. The descriptor.blocked.json and annotated
 application.review-only.json are review artifacts, not activation inputs.
 
+The lifecycle regression runs the real v1.11.0 upstream analysis controller at
+commit `4087e5cf7861c002e65dbb9052658a0f9fde46a7`, using its fake Kubernetes
+clients and scripted score provider. The upstream condition evaluator converts
+scores -1/0/1 through the rendered success/failure expressions. Prepare a clean local checkout and
+its Go module/build cache first; the test itself sets GOPROXY=off and executes
+no Kubernetes client against a cluster. It temporarily adds only this PR's Go
+test to that checkout, then removes it. The controller performs reconciliation,
+measurement bookkeeping, consecutive-success reset and terminal run assessment;
+this is not a Python lifecycle model or a PromQL-only assertion.
+
 ```powershell
-python delivery/trail-supply-dev/slo-delivery/tests.py --container-repository <local-container> --helm3 <helm-3.17.3> --helm4 <helm-4.3.3> --promtool <promtool-3.17.0> -v
+python delivery/trail-supply-dev/slo-delivery/tests.py --container-repository <local-container> --helm3 <helm-3.17.3> --helm4 <helm-4.3.3> --promtool <promtool-3.17.0> --go <go-1.26.10-or-newer> --rollouts-source <clean-pinned-upstream-checkout> -v
 python delivery/trail-supply-dev/slo-delivery/tool.py --container-repository <local-container> --helm3 <helm-3.17.3> --helm4 <helm-4.3.3> --revision <full-committed-SHA> --output <new-ignored-private-directory>
 ```
 
@@ -111,8 +130,12 @@ deployable artifact. The native review Application explicitly includes images.
 4. Separately authorize one bounded distinct-hash healthy -> controlled failure ->
    abort -> recovery window. At 10%, 100 canary requests/5m requires roughly 0.67
    total requests/s; cap duration and request budget explicitly with the owner.
-   Each gate allows six-minute warmup and ten 30s measurements. Verify measured
-   distribution, leaf counters, hashes and automatic 100/0 abort. No traffic or
+   Each gate allows six-minute warmup and at most ten measurements spaced 30s
+   apart (the last is due 10m30s after the gate starts, excluding query/runtime
+   scheduling overhead). Earlier failure/error or three consecutive successes
+   terminates the gate. Unknown may recover only within this fixed budget;
+   exhaustion pauses with Inconclusive and requires diagnosis, not retry/promote.
+   Verify measured distribution, leaf counters, hashes and automatic 100/0 abort. No traffic or
    failure injection is performed by this PR.
 5. Stop on attribution mismatch, missing data, gate error, OOM/restart, saturation,
    unexpected resource/route drift or timeout. No automatic retry/promotion. After

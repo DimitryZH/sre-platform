@@ -2,6 +2,7 @@
 import argparse
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -43,6 +44,7 @@ class Delivery(unittest.TestCase):
 
     def test_pinned_crd_schemas(self):
         with tarfile.open(tool.PARENT / "charts/argo-rollouts-2.44.2.tgz") as archive:
+            self.assertEqual(yaml.safe_load(archive.extractfile("argo-rollouts/Chart.yaml").read())["appVersion"], "v1.11.0")
             inputs = {m.name.split("/", 1)[1]: archive.extractfile(m).read() for m in archive.getmembers() if m.isfile()}
         rendered, _ = tool.parent.native_render(ARGS.helm4, inputs, [(tool.PARENT / "values/argo-rollouts.yaml").read_bytes()], {"releaseName": "argo-rollouts", "namespace": "argo-rollouts"}, {"kubeVersion": "1.37.0", "apiVersions": []})
         crds = [r for r in rendered if r["kind"] == "CustomResourceDefinition"]
@@ -63,10 +65,31 @@ class Delivery(unittest.TestCase):
     def test_fail_closed_limits_and_distinct_hashes(self):
         for metric in self.analysis["spec"]["metrics"]:
             self.assertEqual((metric["failureLimit"], metric["consecutiveErrorLimit"], metric["consecutiveSuccessLimit"], metric["count"]), (0, 0, 3, 10))
+            self.assertEqual(metric["inconclusiveLimit"], 9)
             self.assertEqual(metric["initialDelay"], "6m")
             self.assertIn('"{{args.canary-hash}}" != "{{args.stable-hash}}"', metric["successCondition"])
             self.assertIn("len(result) == 1 && result[0] == 1", metric["successCondition"])
             self.assertTrue(metric["provider"]["prometheus"]["query"].endswith("or on() vector(-1)"))
+
+    def test_pinned_rollouts_controller_lifecycle(self):
+        source = Path(ARGS.rollouts_source).resolve()
+        expected = "4087e5cf7861c002e65dbb9052658a0f9fde46a7"
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip()
+        self.assertEqual(revision, expected, "Use the unchanged v1.11.0 controller checkout")
+        self.assertEqual(subprocess.check_output(["git", "status", "--porcelain"], cwd=source, text=True), "", "Upstream checkout must be clean")
+        target = source / "analysis/trail_supply_lifecycle_test.go"
+        self.assertFalse(target.exists())
+        analysis = self.directory / "analysis.json"
+        analysis.write_text(json.dumps(self.analysis), encoding="utf-8")
+        env = dict(os.environ, TRAIL_SLO_ANALYSIS_JSON=str(analysis), GOPROXY="off", GOSUMDB="off", GOTOOLCHAIN="local", CGO_ENABLED="0")
+        try:
+            target.write_bytes((tool.BUNDLE / "lifecycle_test.go").read_bytes())
+            result = subprocess.run([ARGS.go, "test", "-p", "2", "-count=1", "-run", "^TestTrailSupplyLifecycle$", "-v", "./analysis"], cwd=source, env=env, capture_output=True, text=True, timeout=600)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(result.stdout.count("--- PASS: TestTrailSupplyLifecycle/"), 45)
+            print("Pinned Rollouts v1.11.0: 45 controller lifecycle cases PASS (offline)")
+        finally:
+            target.unlink(missing_ok=True)
 
     def test_review_application_immutable_and_narrow_ignore(self):
         app = tool.application("a" * 40, {"sre": {"repository": "https://github.com/DimitryZH/sre-platform", "namespace": "online-shop-dev", "chart": "unused", "releaseName": "online-shop-dev", "values": [{"path": "preparation/trail-supply/values/runtime.yaml"}, {"path": "preparation/trail-supply/values/selection.yaml"}]}, "renderer": {"kubeVersion": "1.31.0", "apiVersions": []}})
@@ -156,7 +179,7 @@ class Delivery(unittest.TestCase):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    for name in ("container-repository", "helm3", "helm4", "promtool"):
+    for name in ("container-repository", "helm3", "helm4", "promtool", "go", "rollouts-source"):
         parser.add_argument("--" + name, required=True)
     ARGS, rest = parser.parse_known_args()
     unittest.main(argv=[__file__, *rest])

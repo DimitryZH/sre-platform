@@ -13,6 +13,7 @@ spec:
     initialDelay: 6m
     interval: 30s
     count: 10
+    inconclusiveLimit: 9
     failureLimit: 0
     consecutiveSuccessLimit: 3
     consecutiveErrorLimit: 0
@@ -27,6 +28,7 @@ spec:
     initialDelay: 6m
     interval: 30s
     count: 10
+    inconclusiveLimit: 9
     failureLimit: 0
     consecutiveSuccessLimit: 3
     consecutiveErrorLimit: 0
@@ -41,6 +43,7 @@ spec:
     initialDelay: 6m
     interval: 30s
     count: 10
+    inconclusiveLimit: 9
     failureLimit: 0
     consecutiveSuccessLimit: 3
     consecutiveErrorLimit: 0
@@ -55,6 +58,7 @@ spec:
     initialDelay: 6m
     interval: 30s
     count: 10
+    inconclusiveLimit: 9
     failureLimit: 0
     consecutiveSuccessLimit: 3
     consecutiveErrorLimit: 0
@@ -69,6 +73,7 @@ spec:
     initialDelay: 6m
     interval: 30s
     count: 10
+    inconclusiveLimit: 9
     failureLimit: 0
     consecutiveSuccessLimit: 3
     consecutiveErrorLimit: 0

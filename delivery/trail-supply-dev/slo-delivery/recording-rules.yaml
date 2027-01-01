@@ -1,0 +1,52 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: trail-supply-delivery
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+  - name: trail-supply.delivery
+    interval: 30s
+    rules:
+    - record: trail_delivery:requests_5m
+      expr: sum by(cohort) (increase(traefik_service_requests_total{job="trail-supply-http",application="trail-supply",environment="dev",cohort=~"stable|canary"}[5m]))
+      labels: &id001
+        application: trail-supply
+        environment: dev
+    - record: trail_delivery:errors_5m
+      expr: sum by(cohort) (increase(traefik_service_requests_total{job="trail-supply-http",application="trail-supply",environment="dev",cohort=~"stable|canary",code=~"5.."}[5m]))
+        or on(cohort) (trail_delivery:requests_5m * 0)
+      labels: *id001
+    - record: trail_delivery:error_ratio_5m
+      expr: (trail_delivery:errors_5m / trail_delivery:requests_5m) and on(cohort)
+        (trail_delivery:requests_5m > 0)
+      labels: *id001
+    - record: trail_delivery:latency_good_ratio_5m
+      expr: (sum by(cohort) (increase(traefik_service_request_duration_seconds_bucket{job="trail-supply-http",application="trail-supply",environment="dev",cohort=~"stable|canary",le="0.5"}[5m]))
+        / sum by(cohort) (increase(traefik_service_request_duration_seconds_bucket{job="trail-supply-http",application="trail-supply",environment="dev",cohort=~"stable|canary",le="+Inf"}[5m])))
+        and on(cohort) (sum by(cohort) (increase(traefik_service_request_duration_seconds_bucket{job="trail-supply-http",application="trail-supply",environment="dev",cohort=~"stable|canary",le="+Inf"}[5m]))
+        > 0)
+      labels: *id001
+    - record: trail_delivery:sample_valid_5m
+      expr: (trail_delivery:requests_5m >= bool 100) * (trail_delivery:error_ratio_5m
+        >= bool 0) * (trail_delivery:error_ratio_5m <= bool 1) * (trail_delivery:latency_good_ratio_5m
+        >= bool 0) * (trail_delivery:latency_good_ratio_5m <= bool 1) * on() group_left()
+        (min(up{job="trail-supply-http"}) == bool 1) * on() group_left() (count(up{job="trail-supply-http"})
+        == bool 1) * on() group_left() (min(count_over_time(up{job="trail-supply-http"}[5m]))
+        >= bool 9) * on() group_left() ((time() - max(timestamp(up{job="trail-supply-http"})))
+        < bool 75) * on(cohort) (min by(cohort) (count_over_time(traefik_service_requests_total{job="trail-supply-http",application="trail-supply",environment="dev",cohort=~"stable|canary"}[5m]))
+        >= bool 9) * on(cohort) ((time() - min by(cohort) (timestamp(traefik_service_requests_total{job="trail-supply-http",application="trail-supply",environment="dev",cohort=~"stable|canary"})))
+        < bool 75) * on(cohort) (min by(cohort) (count_over_time(traefik_service_request_duration_seconds_bucket{job="trail-supply-http",application="trail-supply",environment="dev",cohort=~"stable|canary",le="0.5"}[5m]))
+        >= bool 9) * on(cohort) ((time() - min by(cohort) (timestamp(traefik_service_request_duration_seconds_bucket{job="trail-supply-http",application="trail-supply",environment="dev",cohort=~"stable|canary",le="0.5"})))
+        < bool 75) * on(cohort) (min by(cohort) (count_over_time(traefik_service_request_duration_seconds_bucket{job="trail-supply-http",application="trail-supply",environment="dev",cohort=~"stable|canary",le="+Inf"}[5m]))
+        >= bool 9) * on(cohort) ((time() - min by(cohort) (timestamp(traefik_service_request_duration_seconds_bucket{job="trail-supply-http",application="trail-supply",environment="dev",cohort=~"stable|canary",le="+Inf"})))
+        < bool 75)
+      labels: *id001
+    - record: trail_delivery:availability_burn_5m
+      expr: trail_delivery:error_ratio_5m / 0.001
+      labels: *id001
+    - record: trail_delivery:latency_burn_5m
+      expr: (1 - trail_delivery:latency_good_ratio_5m) / 0.01
+      labels: *id001

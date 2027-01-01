@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: trail-supply-slo-preparation-only
+  namespace: argocd
+  annotations:
+    trail-supply/preparation-only: 'true'
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: online-shop-dev
+  sources:
+  - repoURL: https://github.com/DimitryZH/sre-platform
+    targetRevision: feat/trail-supply-slo-delivery
+    path: preparation/trail-supply-slo/charts/platform
+    helm:
+      releaseName: online-shop-dev
+      valueFiles:
+      - $values/preparation/trail-supply/values/runtime.yaml
+      - $values/preparation/trail-supply/values/selection.yaml
+  - repoURL: https://github.com/DimitryZH/sre-platform
+    targetRevision: feat/trail-supply-slo-delivery
+    ref: values

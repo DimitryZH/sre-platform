@@ -1,0 +1,25 @@
+{
+  "chart": {
+    "version": "43.4.0",
+    "appVersion": "v3.8.3",
+    "url": "https://traefik.github.io/charts/traefik/traefik-43.4.0.tgz",
+    "sha256": "5a76c662e184b27149eb920fdefe45a1cc32f8bd564fbaa5b861f5112daa9233",
+    "archive": "charts/traefik-43.4.0.tgz"
+  },
+  "image": {
+    "repository": "docker.io/library/traefik",
+    "tag": "v3.8.3",
+    "indexDigest": "sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09",
+    "manifestDigest": "sha256:dcd30d229a11fabc2294845349b5a5b12b9d7a7a7fba5fde72c799394e1de56d",
+    "configDigest": "sha256:2a571719e34b95bef2c4a449f503f73547829fbacdc9eb96f4035f18eb3f0634",
+    "platform": "linux/amd64"
+  },
+  "schemaVersion": 1,
+  "helmVersion": "v4.3.3",
+  "promtoolVersion": "3.17.0",
+  "namespace": "trail-supply-edge",
+  "release": "trail-http",
+  "kubeVersion": "1.37.0",
+  "applicationNamespace": "online-shop-dev",
+  "prometheusReleaseLabel": "kube-prometheus-stack"
+}

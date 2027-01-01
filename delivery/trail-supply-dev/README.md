@@ -1,5 +1,10 @@
 # Trail Supply isolated dev implementation
 
+The additive [HTTP signal preparation](http-signal/README.md) is a separate
+stable-only Traefik bundle with pinned chart/image, scoped discovery, monitoring
+and offline regressions. Existing controller/application commands below do not
+include or activate that bundle. Execution requires separate owner approval.
+
 Related to #38. This directory remains outside active GitOps paths. This update
 prepares offline delivery artifacts; it does not execute infrastructure or
 application operations.
